@@ -7,7 +7,7 @@ labels: content
 
 **Which page?** (Pitch / Company / Culture / Client and roadmap / Meeting)
 
-**Which "To add" box or [field]?** (copy the first words of the box, or the field name, e.g. [Company] on slide 1)
+**Which "To add" box or pitch screen?** (copy the first words of the box, or the screen number, e.g. screen 6 "Then tea")
 
 **My text:**
 
