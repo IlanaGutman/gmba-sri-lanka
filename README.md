@@ -1,6 +1,6 @@
 # Team Sri Lanka - Culture and Business (Reichman GMBA, 25231)
 
-Our team site for the course. We take one Israeli company into the Sri Lankan market and plan the first face-to-face meeting with a client. **The company is not chosen yet.**
+Our team site for the course. We take one Israeli company into the Sri Lankan market and plan the first face-to-face meeting with a client. **Our company is TIPA**, the Israeli compostable-packaging company: garment polybags for Sri Lankan apparel exporters first, tea packaging next.
 
 **Live site:** https://ilanagutman.github.io/gmba-sri-lanka/ · **The pitch:** https://ilanagutman.github.io/gmba-sri-lanka/pitch/
 
@@ -9,7 +9,7 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 | Page | File | Grade part |
 |---|---|---|
 | Team home | `index.html` | - |
-| The 4-minute pitch | `pitch/index.html` | Assignment 1 (30%), presented in class |
+| The pitch: TIPA × Sri Lanka | `pitch/index.html` | Assignment 1, Part 2: mentor pitch, Fri 4 Dec 2026, 08:30 |
 | The company | `company/index.html` | Assignment 1 (30%) |
 | The culture | `culture/index.html` | Assignment 1 (30%) |
 | The client and the roadmap | `client/index.html` | Assignment 2 (40%) |
@@ -17,26 +17,37 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 
 Each page has yellow **"To add"** boxes. A box says who fills it and what to write. When the text is in, the box becomes normal page text.
 
-The pitch also has gold dashed fields such as **[Company]** or **[client]**. Each one is a single word or phrase to fill in once we choose the company.
+`brief.md` is the brief the pitch was built from (content, sources and style rules).
 
 ## The pitch
 
-Eight slides, about 4 minutes. Open `pitch/` and use the arrow keys or the buttons at the bottom right. Click the clock to start the talk timer: it turns orange at 4 minutes and red at 5. Every slide has **Speaker notes** with the script and timing.
+Thirteen screens, 3–5 minutes, one screen at a time, in the format of the course kit's sample decks. Move with the arrow buttons, the arrow keys or a swipe on a phone. A counter and a progress bar show where you are. `pitch/#5` opens screen 5.
 
-| Slide | What is on it | Status |
+Style rules: very little text per screen, detail hidden behind "tap for more" cards, no source numbers on the screens (every source is on screen 13), no speaker names or script.
+
+| # | Screen | Status |
 |---|---|---|
-| 1 | Title | Fill **[Company]** |
-| 2 | Why Sri Lanka | Written, add the local need |
-| 3 | How we chose (scoring table) | To fill |
-| 4 | The company | To fill |
-| 5 | The first client | To fill |
-| 6 | Culture is the strategy | Written |
-| 7 | The road to the meeting | Written, fill the [fields] |
-| 8 | Scenario and closing line | Written |
+| 1 | Wraps like plastic. Returns to the soil. | Done |
+| 2 | Meet TIPA Sri Lanka | Done; photos to add |
+| 3 | Why TIPA | Done |
+| 4 | Made in Sri Lanka. Shipped in plastic. | Done |
+| 5 | The switch | Done |
+| 6 | Then tea | Done |
+| 7 | One partner, every export | Done |
+| 8 | Why now | Done |
+| 9 | Reading the room | Done |
+| 10 | Two cultures, one table | Done |
+| 11 | How we'd win the meeting | Done |
+| 12 | Sri Lanka in 60 seconds | Placeholder until the video is uploaded |
+| 13 | Sources & AI use | Done |
+
+**To add a team photo:** save it as `pitch/team/firstname-lastname.jpg` (for example `pitch/team/mika-levron.jpg`). It replaces the initials circle on its own.
+
+**To add the culture video:** save the TIPA culture clip (Google Flow) as `pitch/sri-lanka-culture-clip.mp4`. Screen 12 shows it with an "AI-generated" label; until then it shows a placeholder.
 
 ## The design
 
-A Sri Lankan flag theme with a fine-jewellery feel: the flag's maroon as the background, flag gold as the main colour, saffron and green for details, serif headings and gem-shaped dividers. In comparisons, Israel is shown in sapphire blue and Sri Lanka in gold. The whole theme lives in `assets/team.css`, so every page shares it.
+A Sri Lankan flag theme: the flag's maroon as the background, saffron as the main colour, orange and green for details, and serif headings. In comparisons, Israel is shown in blue and Sri Lanka in saffron. The pages share the theme in `assets/team.css`. The pitch is a self-contained deck: its colours are variables at the top of `pitch/index.html` (`--maroon #8D153A`, `--saffron #F6B13A`, `--orange #EB7400`, `--green #00534E`, and `--leaf` for TIPA).
 
 ## How to add your part (no code needed)
 
@@ -63,11 +74,10 @@ A Sri Lankan flag theme with a fine-jewellery feel: the flag's maroon as the bac
 
 - Plain HTML, CSS and JS. No build step, no framework. A page must open from disk.
 - `assets/style.css` and `assets/engine.js` come from the course kit. Do not change them. Put team additions in `assets/team.css`.
-- Building blocks: `.fact` cards in `.twocol`, `.flip` cards, `.timeline` with `.tstep`, `.scenario`, `.vs` strips, `.check` lists, `.notice`, `.todo`. The pitch adds `.slide` sections, `.stat` cards, a `.matrix` table, `.notes` speaker notes and `.fill` placeholders.
+- Building blocks: `.fact` cards in `.twocol`, `.flip` cards, `.timeline` with `.tstep`, `.scenario`, `.vs` strips, `.check` lists, `.notice`, `.todo`. The pitch (`pitch/index.html`) is its own deck in the course kit's slide format: `.slide` screens, `.rcard` tap cards, `.stat` numbers, `.tick` badges, `.lbar` timeline bars, `.tri` columns that become tabs on a phone, and a `.dd` do/don't panel. Keep its rules: little text, detail in tap cards, sources only on the last screen.
 - Theme colours are variables at the top of `assets/team.css` (`--flag-maroon`, `--flag-gold`, `--flag-saffron`, `--flag-green`). Change colours there, not in each page.
 - When you fill a `.todo` box, replace it with a normal block (`.fact` is the default). Do not leave the yellow box around finished text.
-- When you fill a `.fill` placeholder, replace the whole `<span class="fill">[...]</span>` with plain text.
-- After any change, update this README, the status chips on `index.html` and AI-USE.md in the same pull request.
+- After any change, update this README, the status chips on `index.html`, the issue form and AI-USE.md in the same pull request.
 - When a page has no open boxes, change its status chip on `index.html` from `open` or `draft` to `done`.
 - Check every page at 1280px and at 390px wide before you open the pull request.
 
