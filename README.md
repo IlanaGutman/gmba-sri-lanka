@@ -17,33 +17,31 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 
 Each page has yellow **"To add"** boxes. A box says who fills it and what to write. When the text is in, the box becomes normal page text.
 
-`brief.md` is the brief the pitch was built from (content, sources and style rules).
+`brief-tipa-v2.md` is the current brief for the pitch (content, sources and style rules). It replaces the earlier `brief.md`.
 
 ## The pitch
 
-Thirteen screens, 3–5 minutes, one screen at a time, in the format of the course kit's sample decks. Move with the arrow buttons, the arrow keys or a swipe on a phone. A counter and a progress bar show where you are. `pitch/#5` opens screen 5.
+Eleven screens, 3–5 minutes, one screen at a time, in the format of the course kit's sample decks. Move with the arrow buttons, the arrow keys or a swipe on a phone. A counter and a progress bar show where you are. `pitch/#5` opens screen 5.
 
-Style rules: very little text per screen, detail hidden behind "tap for more" cards, no source numbers on the screens (every source is on screen 13), no speaker names or script.
+Style rules: very little text per screen, detail hidden behind "tap for more" cards, no source numbers on the screens (every source is on screen 11), no speaker names or script, no thank-you ceremony content.
 
 | # | Screen | Status |
 |---|---|---|
 | 1 | Wraps like plastic. Returns to the soil. | Done |
 | 2 | Meet TIPA Sri Lanka | Done; photos to add |
-| 3 | Why TIPA | Done |
-| 4 | Made in Sri Lanka. Shipped in plastic. | Done |
-| 5 | The switch | Done |
-| 6 | Then tea | Done |
-| 7 | One partner, every export | Done |
-| 8 | Why now | Done |
-| 9 | Reading the room | Done |
-| 10 | Two cultures, one table | Done |
-| 11 | How we'd win the meeting | Done |
-| 12 | Sri Lanka in 60 seconds | Placeholder until the video is uploaded |
-| 13 | Sources & AI use | Done |
+| 3 | The global plastic bottleneck | Done |
+| 4 | Why TIPA × Sri Lanka? | Done |
+| 5 | Apparel first: $5bn+ shipped in plastic | Done |
+| 6 | Tea next: $1.5bn+ packed at home | Done |
+| 7 | Why now? | Done |
+| 8 | Two cultures, one table | Done |
+| 9 | Our first meeting: six rules | Done |
+| 10 | Sri Lanka in 60 seconds | "Video coming soon" until the video is added |
+| 11 | Sources & AI use | Temporary source list; the team sends the final one |
 
-**To add a team photo:** save it as `pitch/team/firstname-lastname.jpg` (for example `pitch/team/mika-levron.jpg`). It replaces the initials circle on its own.
+**To add the team photos:** save them in `images/team/` as `goldie.jpg`, `davidb.jpg`, `mika.jpg`, `davida.jpg`, `dani.jpg`, `ilana.jpg`. Each replaces its initials circle on its own. See `images/team/README.md`.
 
-**To add the culture video:** save the TIPA culture clip (Google Flow) as `pitch/sri-lanka-culture-clip.mp4`. Screen 12 shows it with an "AI-generated" label; until then it shows a placeholder.
+**To add the culture video:** save it as `video/culture-video.mp4`. Screen 10 plays it on its own; until then it shows "Video coming soon". See `video/README.md`.
 
 ## The design
 
