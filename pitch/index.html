@@ -80,6 +80,8 @@ h2{font-size:clamp(1.7rem,4.2vw,3.1rem);line-height:1.1;margin:.3em 0 .5em;font-
   background:radial-gradient(circle at 30% 25%,#a52450,var(--maroon));border:2px solid var(--saffron);
   display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:clamp(1.2rem,2.2vw,1.8rem);color:var(--saffron);overflow:hidden}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* a photo shows only once it has loaded; a missing file leaves the initials, never a broken image */
+.avatar img:not(.ok){visibility:hidden}
 .person .q{color:var(--ink);font-size:clamp(.95rem,1.6vw,1.12rem)}
 .person .t{display:block;color:var(--muted);font-size:clamp(.74rem,1.25vw,.9rem);line-height:1.35;margin-top:.2em}
 .person .a{color:var(--leaf);font-weight:600}
@@ -148,6 +150,10 @@ button.col{cursor:pointer}
 .srclist a{color:#ffd88a;text-underline-offset:2px;overflow-wrap:anywhere}
 .ainote{margin-top:1.6vh;border-left:4px solid var(--orange);background:rgba(235,116,0,.1);border-radius:10px;padding:.8em 1em;font-size:clamp(.8rem,1.4vw,.95rem);line-height:1.5;max-width:900px}
 .ainote b{color:var(--saffron)}
+.ainote{margin-top:1.2vh;margin-bottom:2vh}
+.ainote-h{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--orange);margin-bottom:.3em}
+.basis{max-width:900px;border:1px solid var(--line2);border-left:4px solid var(--saffron);background:rgba(246,177,58,.12);border-radius:10px;padding:.8em 1em;font-size:clamp(.85rem,1.5vw,1.02rem);line-height:1.5}
+.basis b{color:var(--saffron)}
 
 /* chrome */
 .progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:40;background:linear-gradient(90deg,var(--green),var(--orange),var(--saffron));transition:width .5s ease}
@@ -305,12 +311,12 @@ button.col{cursor:pointer}
     <div class="kicker">Our team</div>
     <h2>Meet TIPA Sri Lanka</h2>
     <div class="grid3">
-      <button type="button" class="rcard person"><span class="avatar">G<img src="../images/team/goldie.jpg" alt="Goldie" onerror="this.remove()"></span><span class="q">Goldie</span><span class="t">CEO</span><span class="a">Vision, TIPA alignment, senior relationships.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">DB<img src="../images/team/davidb.jpg" alt="David B" onerror="this.remove()"></span><span class="q">David B</span><span class="t">VP Product &amp; GTM</span><span class="a">Apparel vs. tea segments, pricing, sales funnel.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">M<img src="../images/team/mika.jpg" alt="Mika" onerror="this.remove()"></span><span class="q">Mika</span><span class="t">VP Operations</span><span class="a">Factory trials, logistics, distributor onboarding.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">DA<img src="../images/team/davida.jpg" alt="David A" onerror="this.remove()"></span><span class="q">David A</span><span class="t">VP Strategy &amp; Research</span><span class="a">Mapping Sri Lankan groups, BOI rules, export standards.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">D<img src="../images/team/dani.jpg" alt="Dani" onerror="this.remove()"></span><span class="q">Dani</span><span class="t">VP Finance &amp; Analytics</span><span class="a">Unit economics (plastic vs. compostable), market sizing.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">I<img src="../images/team/ilana.jpg" alt="Ilana" onerror="this.remove()"></span><span class="q">Ilana</span><span class="t">VP Risk &amp; Legal</span><span class="a">Payment and currency risk, compliance, cultural pitfalls.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">G<img src="../images/team/goldie.jpg" alt="Goldie" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Goldie</span><span class="t">CEO</span><span class="a">Vision, TIPA alignment, senior relationships.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">DB<img src="../images/team/davidb.jpg" alt="David B" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">David B</span><span class="t">VP Product &amp; GTM</span><span class="a">Apparel vs. tea segments, pricing, sales funnel.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">M<img src="../images/team/mika.jpg" alt="Mika" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Mika</span><span class="t">VP Operations</span><span class="a">Factory trials, logistics, distributor onboarding.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">DA<img src="../images/team/davida.jpg" alt="David A" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">David A</span><span class="t">VP Strategy &amp; Research</span><span class="a">Mapping Sri Lankan groups, BOI rules, export standards.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">D<img src="../images/team/dani.jpg" alt="Dani" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Dani</span><span class="t">VP Finance &amp; Analytics</span><span class="a">Unit economics (plastic vs. compostable), market sizing.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">I<img src="../images/team/ilana.jpg" alt="Ilana" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Ilana</span><span class="t">VP Risk &amp; Legal</span><span class="a">Payment and currency risk, compliance, cultural pitfalls.</span><span class="tap">Tap for more</span></button>
     </div>
     <p class="note">Roles are simulated.</p>
   </section>
@@ -357,8 +363,8 @@ button.col{cursor:pointer}
       <div class="stat"><div class="v txt">Runs on existing machines</div></div>
     </div>
     <div class="grid3">
-      <button type="button" class="rcard"><span class="q">Double fit</span><span class="a">Apparel and tea, both Embassy cooperation priorities.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard"><span class="q">Easy to adopt</span><span class="a"><span class="ln">Runs on existing packing lines.</span><span class="ln">Sold to USD-earning exporters (MAS, Brandix, Dilmah).</span></span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard"><span class="q">Double fit</span><span class="a">Apparel and food, both among the Embassy&rsquo;s cooperation sectors.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard"><span class="q">Easy to adopt</span><span class="a"><span class="ln">Runs on existing packing lines.</span><span class="ln">Target USD-earning exporters such as MAS, Brandix and Dilmah.</span></span><span class="tap">Tap for more</span></button>
       <button type="button" class="rcard"><span class="q">Two-way value</span><span class="a"><span class="ln">TIPA gains demand at the source.</span><span class="ln">Sri Lanka protects &ldquo;ethical apparel&rdquo; and &ldquo;Ceylon tea&rdquo; and cuts plastic.</span></span><span class="tap">Tap for more</span></button>
     </div>
   </section>
@@ -445,7 +451,7 @@ button.col{cursor:pointer}
     </div>
     <div class="glance"><span class="gl">Sri Lanka at a glance &middot; CIA World Factbook</span><span><b>~22M</b> people</span><span><b>70%</b> Buddhist</span><span>Sinhala, Tamil + <b>English</b> as &ldquo;link language&rdquo;</span></div>
     <div class="grid5">
-      <button type="button" class="rcard"><span class="q">Hierarchy</span><span class="a"><span class="ln">Power distance ~80 (vs. low in Israel).</span><span class="ln">Titles and seniority matter.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">Hierarchy</span><span class="a"><span class="ln">Power distance ~80 (estimate), vs. low in Israel.</span><span class="ln">Titles and seniority matter.</span></span><span class="tap">Tap</span></button>
       <button type="button" class="rcard"><span class="q">GLOBE</span><span class="a">Sri Lanka's closest cluster (Southern Asia) scores high on power distance, in-group loyalty and humane orientation.</span><span class="tap">Tap</span></button>
       <button type="button" class="rcard"><span class="q">Indirect</span><span class="a"><span class="ln">Blunt questions feel rude.</span><span class="ln">&ldquo;We will try&rdquo; usually means maybe.</span></span><span class="tap">Tap</span></button>
       <button type="button" class="rcard"><span class="q">Time &amp; hospitality</span><span class="a"><span class="ln">Meetings run long.</span><span class="ln">Tea and meals come before terms.</span></span><span class="tap">Tap</span></button>
@@ -484,6 +490,8 @@ button.col{cursor:pointer}
   <section class="slide dense" aria-label="Screen 11: sources and AI use">
     <div class="kicker">Sources &amp; AI use</div>
     <p class="thanks">Thank you<span class="dot">&middot;</span>Stuthiyi<span class="dot">&middot;</span>Toda</p>
+    <div class="basis"><b>Our culture tips are based on:</b> the Embassy of Sri Lanka&rsquo;s guest lecture by the Deputy Chief of Mission (Tool #1) &middot; Prof. Hashai&rsquo;s lecture, <i>Business and Culture: Theoretical Pillars</i> &middot; the GLOBE study &middot; the CIA World Factbook.</div>
+    <div class="ainote" role="note" aria-label="AI disclosure"><div class="ainote-h">AI disclosure</div><p>Research, writing and the website were created with AI tools (Claude by Anthropic; built with Claude Code), and the 60-second video with AI video tools. The team checked every figure against the sources. Scenes in the video are illustrative.</p></div>
     <ol class="srclist">
       <li class="srcgroup">Course &amp; culture</li>
       <li value="1">Embassy of Sri Lanka in Israel, Deputy Chief of Mission (2026). <i>Doing Business in Sri Lanka.</i> Guest lecture.</li>
@@ -496,19 +504,20 @@ button.col{cursor:pointer}
       <li class="srcgroup">TIPA</li>
       <li value="8">TIPA: <a href="https://tipa-corp.com/llm-info/">company information</a> &middot; <a href="https://tipa-corp.com/?p=3625">tipa-corp.com/?p=3625</a> &middot; <a href="https://tipa-corp.com/application/tea-pack/">tea packs</a>.</li>
       <li><a href="https://www.calcalistech.com/ctech/articles/0,7340,L-3926236,00.html">CTech, Tipa raises $70 million</a>.</li>
+      <li><a href="https://tracxn.com/d/companies/tipa/__YPmihWlaWE32acmXk3rB37K7MTERhVR357zTf2YinY0">Tracxn, TIPA funding profile</a>.</li>
       <li><a href="https://pitchbook.com/profiles/company/58683-79">PitchBook, TIPA acquisitions</a>.</li>
       <li><a href="https://www.plasticstoday.com/packaging/tipa-gives-compostable-packaging-a-boost-in-the-us">PlasticsToday, TIPA on standard machinery</a>.</li>
       <li><a href="https://www.packaginginsights.com/news/systemiq-earth-action-packaging-data-hub.html">Systemiq / Earth Action Packaging Data Hub</a>: flexible packaging ~40% of plastic packaging waste, ~10% recycled.</li>
       <li class="srcgroup">Sri Lankan markets</li>
-      <li value="13"><a href="https://www.dailymirror.lk/business-news/Apparel-exports-top-US-5bn-in-2025/273-331450">Daily Mirror, Apparel exports top US$5bn in 2025</a>.</li>
+      <li value="14"><a href="https://www.dailymirror.lk/business-news/Apparel-exports-top-US-5bn-in-2025/273-331450">Daily Mirror, Apparel exports top US$5bn in 2025</a>.</li>
       <li><a href="https://www.dailymirror.lk/business-news/Sri-Lankas-tea-exports-cross-US-1-5bn-mark-in-2025/273-331072">Daily Mirror, Tea exports cross US$1.5bn in 2025</a>.</li>
       <li><a href="https://www.srilankateaboard.lk/?p=279">Sri Lanka Tea Board, Lion Logo</a>.</li>
       <li><a href="https://bizenglish.adaderana.lk/sri-lankas-apparel-industry-redefines-sustainability-from-climate-action-to-community-impact">Ada Derana Biz, apparel industry and sustainability</a>.</li>
+      <li><a href="https://www.ft.lk/Sri-Lanka-Packaging-Awards-2024/49-Years-Service-for-Excellence-in-Packaging-Sri-Lanka-Institute-of-Packaging/10593-770376">Daily FT, Sri Lanka Institute of Packaging</a>.</li>
       <li class="srcgroup">Regulation</li>
-      <li value="17"><a href="https://www.foodnavigator.com/Article/2026/08/12/ppwr-timeline/">FoodNavigator, PPWR timeline</a>.</li>
+      <li value="19"><a href="https://www.foodnavigator.com/Article/2026/08/12/ppwr-timeline/">FoodNavigator, PPWR timeline</a>.</li>
       <li><a href="https://www.eco-business.com/news/sri-lanka-moves-to-curb-plastic-waste-with-bottle-ban-and-bag-fees/">Eco-Business, Sri Lanka plastic bag fees and bottle ban</a>.</li>
     </ol>
-    <p class="ainote"><b>AI use.</b> Research, writing and the website were created with AI tools (Claude by Anthropic; built with Claude Code), and the 60-second video with AI video tools. The team checked every figure against the sources. Scenes in the video are illustrative.</p>
   </section>
 
 </div>
@@ -565,6 +574,9 @@ button.col{cursor:pointer}
       cols.forEach(function(c){ c.classList.toggle('on',c.classList.contains(b.dataset.c)); });
     };});
   });
+
+  /* team photos: catch images that finished (or failed) before this script ran */
+  document.querySelectorAll('.avatar img').forEach(function(im){ if(im.complete){ if(im.naturalWidth>0)im.classList.add('ok'); else im.remove(); } });
 
   /* video: the "Video coming soon" box shows until video/culture-video.mp4 exists and loads */
   var wrap=document.getElementById('vidwrap');
