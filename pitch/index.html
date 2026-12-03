@@ -244,6 +244,25 @@ button.col{cursor:pointer}
   .tl .lbar{grid-template-columns:88px 1fr}
   .lbar time{font-size:1.05rem;white-space:normal}
 }
+/* screen 7: right-hand column */
+.nowgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);align-items:stretch;margin-top:2vh}
+.nowgrid .tl{margin-top:0}
+.nowside{display:flex;flex-direction:column}
+.nowside .nowcard{flex:1;justify-content:center}
+.nowcard{text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.nowcard .big{display:block;order:0;font-family:var(--serif);font-variant-numeric:lining-nums;font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1;color:var(--saffron);margin-top:.15em}
+.nowcard .q{order:0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.nowcard .l{display:block;order:0;margin:.45em 0 .5em;color:var(--muted);font-size:clamp(.85rem,1.5vw,1.02rem);line-height:1.35}
+.nowcard.hot{background:linear-gradient(160deg,#5a1630,#3a0c1e);border:1px solid var(--saffron);border-top:4px solid var(--saffron)}
+.nowcard.hot .q{color:var(--saffron)}
+.nowcard.hot .l{color:var(--ink);font-weight:700}
+@media (max-width:820px){
+  .nowgrid{grid-template-columns:1fr}
+  .nowcard .big{font-size:2.1rem}
+}
+/* screen 2: full names on one line (desktop), neat wrap (phone) */
+.person .q{white-space:nowrap}
+@media (max-width:820px){.person .q{white-space:normal;line-height:1.2}}
 </style>
 </head>
 <body>
@@ -313,12 +332,12 @@ button.col{cursor:pointer}
     <div class="kicker">Our team</div>
     <h2>Meet TIPA Sri Lanka</h2>
     <div class="grid3">
-      <button type="button" class="rcard person"><span class="avatar">G<img src="../images/team/goldie.jpg" alt="Goldie" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Goldie</span><span class="t">CEO</span><span class="a">Vision, TIPA alignment, senior relationships.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">DB<img src="../images/team/davidb.jpg" alt="David B" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">David B</span><span class="t">VP Product &amp; GTM</span><span class="a">Apparel vs. tea segments, pricing, sales funnel.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">M<img src="../images/team/mika.jpg" alt="Mika" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Mika</span><span class="t">VP Operations</span><span class="a">Factory trials, logistics, distributor onboarding.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">DA<img src="../images/team/davida.jpg" alt="David A" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">David A</span><span class="t">VP Strategy &amp; Research</span><span class="a">Mapping Sri Lankan groups, BOI rules, export standards.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">D<img src="../images/team/dani.jpg" alt="Dani" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Dani</span><span class="t">VP Finance &amp; Analytics</span><span class="a">Unit economics (plastic vs. compostable), market sizing.</span><span class="tap">Tap for more</span></button>
-      <button type="button" class="rcard person"><span class="avatar">I<img src="../images/team/ilana.jpg" alt="Ilana" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Ilana</span><span class="t">VP Risk &amp; Legal</span><span class="a">Payment and currency risk, compliance, cultural pitfalls.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">GR<img src="../images/team/goldie.jpg" alt="Goldie Robins" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Goldie Robins</span><span class="t">CEO</span><span class="a">Vision, TIPA alignment, senior relationships.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">DB<img src="../images/team/davidb.jpg" alt="David Brystowski" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">David Brystowski</span><span class="t">VP Product &amp; GTM</span><span class="a">Apparel vs. tea segments, pricing, sales funnel.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">ML<img src="../images/team/mika.jpg" alt="Mika Levron" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Mika Levron</span><span class="t">VP Operations</span><span class="a">Factory trials, logistics, distributor onboarding.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">DA<img src="../images/team/davida.jpg" alt="David Akrish" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">David Akrish</span><span class="t">VP Strategy &amp; Research</span><span class="a">Mapping Sri Lankan groups, BOI rules, export standards.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">DS<img src="../images/team/dani.jpg" alt="Dani Sofer" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Dani Sofer</span><span class="t">VP Finance &amp; Analytics</span><span class="a">Unit economics (plastic vs. compostable), market sizing.</span><span class="tap">Tap for more</span></button>
+      <button type="button" class="rcard person"><span class="avatar">IG<img src="../images/team/ilana.jpg" alt="Ilana Gutman" onload="this.classList.add('ok')" onerror="this.remove()"></span><span class="q">Ilana Gutman</span><span class="t">VP Risk &amp; Legal</span><span class="a">Payment and currency risk, compliance, cultural pitfalls.</span><span class="tap">Tap for more</span></button>
     </div>
     <p class="note">Roles are simulated.</p>
   </section>
@@ -434,10 +453,15 @@ button.col{cursor:pointer}
   <section class="slide" aria-label="Screen 7: why now">
     <div class="kicker">Timing</div>
     <h2>Why now?</h2>
+    <div class="nowgrid">
     <div class="tl">
       <div class="lbar c1"><time>Nov 2025</time><button type="button" class="lbtn">Sri Lanka ends free plastic bags<span class="a">Sri Lanka is tightening plastic rules at home.</span><span class="tap">Tap for more</span></button></div>
       <div class="lbar c2"><time>Aug 2026</time><button type="button" class="lbtn">EU packaging rules (PPWR) apply<span class="a">The EU is tightening rules on packaging in its markets.</span><span class="tap">Tap for more</span></button></div>
       <div class="lbar c3"><time>&lt; 1 year</time><button type="button" class="lbtn">First meeting to pilot (our estimate)<span class="a">No new machines, so exporters can switch fast.</span><span class="tap">Tap for more</span></button></div>
+    </div>
+    <div class="nowside">
+      <button type="button" class="rcard nowcard hot"><span class="q">Next deadline</span><span class="big">Feb 2028</span><span class="l">EU: tea bags must be compostable</span><span class="a">From 12 February 2028, tea and coffee bags sold in the EU must be compostable, a direct opening for TIPA&rsquo;s tea packaging.</span><span class="tap">Tap for more</span></button>
+    </div>
     </div>
   </section>
 
@@ -518,6 +542,7 @@ button.col{cursor:pointer}
       <li><a href="https://www.ft.lk/Sri-Lanka-Packaging-Awards-2024/49-Years-Service-for-Excellence-in-Packaging-Sri-Lanka-Institute-of-Packaging/10593-770376">Daily FT, Sri Lanka Institute of Packaging</a>.</li>
       <li class="srcgroup">Regulation</li>
       <li value="19"><a href="https://www.foodnavigator.com/Article/2026/08/12/ppwr-timeline/">FoodNavigator, PPWR timeline</a>.</li>
+      <li><a href="https://www.bakeryandsnacks.com/Article/2026/08/12/ppwr-timeline/">Bakery &amp; Snacks / FoodNavigator, PPWR timeline: compostable tea bags from 12 Feb 2028</a>.</li>
       <li><a href="https://www.eco-business.com/news/sri-lanka-moves-to-curb-plastic-waste-with-bottle-ban-and-bag-fees/">Eco-Business, Sri Lanka plastic bag fees and bottle ban</a>.</li>
     </ol>
   </section>
