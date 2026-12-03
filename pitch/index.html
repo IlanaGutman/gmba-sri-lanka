@@ -263,6 +263,9 @@ button.col{cursor:pointer}
 /* screen 2: full names on one line (desktop), neat wrap (phone) */
 .person .q{white-space:nowrap}
 @media (max-width:820px){.person .q{white-space:normal;line-height:1.2}}
+/* screen 11: room under the sources so the last one clears the arrow buttons */
+.srclist{margin-bottom:clamp(40px,8vh,90px)}
+@media (max-width:820px){.srclist{margin-bottom:110px}}
 </style>
 </head>
 <body>
@@ -519,31 +522,42 @@ button.col{cursor:pointer}
     <div class="basis"><b>Our culture tips are based on:</b> the Embassy of Sri Lanka&rsquo;s guest lecture by the Deputy Chief of Mission (Tool #1) &middot; Prof. Hashai&rsquo;s lecture, <i>Business and Culture: Theoretical Pillars</i> &middot; the GLOBE study &middot; the CIA World Factbook.</div>
     <div class="ainote" role="note" aria-label="AI disclosure"><div class="ainote-h">AI disclosure</div><p>Research, writing and the website were created with AI tools (Claude by Anthropic; built with Claude Code), and the 60-second video with AI video tools. The team checked every figure against the sources. Scenes in the video are illustrative.</p></div>
     <ol class="srclist">
-      <li class="srcgroup">Course &amp; culture</li>
-      <li value="1">Embassy of Sri Lanka in Israel, Deputy Chief of Mission (2026). <i>Doing Business in Sri Lanka.</i> Guest lecture.</li>
-      <li>Sharon, O. (2026). <a href="https://soundguyai.github.io/RuniLectures/sri-lanka/">RuniLectures Sri Lanka briefing</a>.</li>
+      <li class="srcgroup">Course and culture</li>
+      <li value="1">Embassy of Sri Lanka in Israel, Deputy Chief of Mission (2026). <i>Doing Business in Sri Lanka: Understanding Sri Lankan business culture.</i> Guest lecture (slides and recording).</li>
+      <li>Sharon, O. (2026). <a href="https://soundguyai.github.io/RuniLectures/sri-lanka/" target="_blank" rel="noopener">RuniLectures Sri Lanka briefing</a> (course kit; cites trade.gov, Commisceo Global, Cultural Atlas, INSEAD).</li>
       <li>Hashai, N. (2026). <i>Business and Culture: Theoretical Pillars.</i> Course lecture.</li>
-      <li><a href="https://globeproject.com/results/clusters/southern-asia%3Fmenu=list.html">GLOBE Project, Southern Asia cluster</a>; Gupta, V., Surie, G., Javidan, M. &amp; Chhokar, J. (2002). Southern Asia cluster: where the old meets the new? <i>Journal of World Business</i> 37(1).</li>
-      <li><a href="https://web.archive.org/web/2023/https://www.cia.gov/the-world-factbook/countries/sri-lanka/">CIA World Factbook, Sri Lanka</a>, 2023 archived edition (People and Society). The Factbook was discontinued in February 2026; link is a Wayback Machine copy.</li>
-      <li><a href="https://viduketha.nsf.gov.lk/handle/123456789/19664">SLAAS/NSF Sri Lanka, power distance estimate</a>.</li>
-      <li>Bolless, Y. &amp; Dotan, D. (2025&ndash;26). <i>Toolbox for Business Culture Management.</i> Course materials.</li>
+      <li><a href="https://globeproject.com/results/clusters/southern-asia%3Fmenu=list.html" target="_blank" rel="noopener">GLOBE Project, Southern Asia cluster</a>; Gupta et al. (2002), <i>Journal of World Business</i> 37(1).</li>
+      <li><a href="https://web.archive.org/web/2025/https://www.cia.gov/the-world-factbook/countries/sri-lanka/" target="_blank" rel="noopener">CIA World Factbook, Sri Lanka</a> (archived; the Factbook was discontinued in Feb 2026).</li>
+      <li><a href="https://viduketha.nsf.gov.lk/handle/123456789/19664" target="_blank" rel="noopener">SLAAS/NSF Sri Lanka, power distance estimate</a>.</li>
+      <li>Bolless, Y. &amp; Dotan, D. (2025&ndash;26). <i>Toolbox for Business Culture Management; Assignment 1; Selecting Your Israeli Company.</i> Course materials.</li>
+      <li>Sharon, O. (2026). <i>The AI Workflow.</i> Course session.</li>
       <li class="srcgroup">TIPA</li>
-      <li value="8">TIPA: <a href="https://tipa-corp.com/llm-info/">company information</a> &middot; <a href="https://tipa-corp.com/?p=3625">tipa-corp.com/?p=3625</a> &middot; <a href="https://tipa-corp.com/application/tea-pack/">tea packs</a>.</li>
-      <li><a href="https://www.calcalistech.com/ctech/articles/0,7340,L-3926236,00.html">CTech, Tipa raises $70 million</a>.</li>
-      <li><a href="https://tracxn.com/d/companies/tipa/__YPmihWlaWE32acmXk3rB37K7MTERhVR357zTf2YinY0">Tracxn, TIPA funding profile</a>.</li>
-      <li><a href="https://pitchbook.com/profiles/company/58683-79">PitchBook, TIPA acquisitions</a>.</li>
-      <li><a href="https://www.plasticstoday.com/packaging/tipa-gives-compostable-packaging-a-boost-in-the-us">PlasticsToday, TIPA on standard machinery</a>.</li>
-      <li><a href="https://www.packaginginsights.com/news/systemiq-earth-action-packaging-data-hub.html">Systemiq / Earth Action Packaging Data Hub</a>: flexible packaging ~40% of plastic packaging waste, ~10% recycled.</li>
+      <li value="9">TIPA: <a href="https://tipa-corp.com/llm-info/" target="_blank" rel="noopener">company information</a> &middot; <a href="https://tipa-corp.com/?p=3625" target="_blank" rel="noopener">garment bags</a> &middot; <a href="https://tipa-corp.com/?p=161" target="_blank" rel="noopener">about TIPA</a> &middot; <a href="https://tipa-corp.com/application/tea-pack/" target="_blank" rel="noopener">tea packs</a> &middot; <a href="https://tipa-corp.com/?p=17" target="_blank" rel="noopener">portfolio</a>.</li>
+      <li><a href="https://www.calcalistech.com/ctech/articles/0,7340,L-3926236,00.html" target="_blank" rel="noopener">CTech: Tipa raises $70 million</a>; <a href="https://en.globes.co.il/en/article-1001397011" target="_blank" rel="noopener">Globes: TIPA has raised $130m in total</a>.</li>
+      <li><a href="https://www.packaging-gateway.com/news/tipa-acquires-bio4pack/" target="_blank" rel="noopener">Packaging Gateway: TIPA acquires Bio4Pack (2023)</a>; <a href="https://www.packagingeurope.com/tipa-advances-european-growth-with-sealpap-acquisition/" target="_blank" rel="noopener">Packaging Europe: TIPA acquires SEALPAP (2025)</a>.</li>
+      <li><a href="https://www.packaging-gateway.com/news/tipa-apiece-apart" target="_blank" rel="noopener">Packaging Gateway: Apiece Apart uses TIPA polybags</a>.</li>
+      <li><a href="https://www.packagingstrategies.com/articles/103256-scotch-and-soda-partners-with-tipa-to-integrates-compostable-packaging-in-supply-chain" target="_blank" rel="noopener">Packaging Strategies: Scotch &amp; Soda partners with TIPA</a>.</li>
+      <li><a href="https://www.fashionforgood.com/case-study/home-compostable-polybag-project/" target="_blank" rel="noopener">Fashion for Good: Home-Compostable Polybag Project</a>.</li>
+      <li><a href="https://www.foodmanufacture.co.uk/Article/2016/09/09/Food-industry-compostable-films-are-still-way-off-mainstream-prices" target="_blank" rel="noopener">Food Manufacture (2016): compostable film pricing</a>.</li>
+      <li><a href="https://www.packagingdigest.com/sustainability/tipa-gives-compostable-packaging-a-boost-in-the-us" target="_blank" rel="noopener">Packaging Digest: TIPA film runs on standard machinery</a>.</li>
+      <li><a href="https://www.inc.com/christine-lagorio/how-this-determined-female-founder-is-taking-on-big-plastic.html" target="_blank" rel="noopener">Inc.: Daphna Nissenbaum profile</a>.</li>
       <li class="srcgroup">Sri Lankan markets</li>
-      <li value="14"><a href="https://www.dailymirror.lk/business-news/Apparel-exports-top-US-5bn-in-2025/273-331450">Daily Mirror, Apparel exports top US$5bn in 2025</a>.</li>
-      <li><a href="https://www.dailymirror.lk/business-news/Sri-Lankas-tea-exports-cross-US-1-5bn-mark-in-2025/273-331072">Daily Mirror, Tea exports cross US$1.5bn in 2025</a>.</li>
-      <li><a href="https://www.srilankateaboard.lk/?p=279">Sri Lanka Tea Board, Lion Logo</a>.</li>
-      <li><a href="https://bizenglish.adaderana.lk/sri-lankas-apparel-industry-redefines-sustainability-from-climate-action-to-community-impact">Ada Derana Biz, apparel industry and sustainability</a>.</li>
-      <li><a href="https://www.ft.lk/Sri-Lanka-Packaging-Awards-2024/49-Years-Service-for-Excellence-in-Packaging-Sri-Lanka-Institute-of-Packaging/10593-770376">Daily FT, Sri Lanka Institute of Packaging</a>.</li>
-      <li class="srcgroup">Regulation</li>
-      <li value="19"><a href="https://www.foodnavigator.com/Article/2026/08/12/ppwr-timeline/">FoodNavigator, PPWR timeline</a>.</li>
-      <li><a href="https://www.bakeryandsnacks.com/Article/2026/08/12/ppwr-timeline/">Bakery &amp; Snacks / FoodNavigator, PPWR timeline: compostable tea bags from 12 Feb 2028</a>.</li>
-      <li><a href="https://www.eco-business.com/news/sri-lanka-moves-to-curb-plastic-waste-with-bottle-ban-and-bag-fees/">Eco-Business, Sri Lanka plastic bag fees and bottle ban</a>.</li>
+      <li value="18"><a href="https://www.dailymirror.lk/business-news/Apparel-exports-top-US-5bn-in-2025/273-331450" target="_blank" rel="noopener">Daily Mirror: Apparel exports top US$5bn in 2025</a>.</li>
+      <li><a href="https://www.ft.lk/front-page/Apparel-exports-up-5-42-in-first-11-months-despite-slight-dip-in-November/44-786264" target="_blank" rel="noopener">Daily FT: Apparel exports Jan–Nov 2025 by market</a>.</li>
+      <li><a href="https://bizenglish.adaderana.lk/sri-lankas-apparel-industry-redefines-sustainability-from-climate-action-to-community-impact" target="_blank" rel="noopener">Ada Derana Biz: Sri Lanka&#x27;s apparel industry redefines sustainability</a>.</li>
+      <li><a href="https://dl.lib.uom.lk/handle/123/23975" target="_blank" rel="noopener">University of Moratuwa: plastic in Sri Lankan apparel manufacturing</a>.</li>
+      <li><a href="https://fashionforgood.com/?p=60230" target="_blank" rel="noopener">Fashion for Good: 180 billion polybags a year</a>.</li>
+      <li><a href="https://www.dailymirror.lk/business-news/Sri-Lankas-tea-exports-cross-US-1-5bn-mark-in-2025/273-331072" target="_blank" rel="noopener">Daily Mirror: Tea exports cross US$1.5bn in 2025</a>; <a href="https://www.ft.lk/front-page/Tea-exports-top-1-5-b-in-2025-despite-price-pressures/44-787299" target="_blank" rel="noopener">Daily FT: value-added share 59%</a>.</li>
+      <li><a href="https://www.srilankateaboard.lk/?p=279" target="_blank" rel="noopener">Sri Lanka Tea Board: Lion Logo</a>.</li>
+      <li><a href="https://www.dailymirror.lk/business-news/Dilmah-Teas-Net-Zero-journey-recognised-at-Reuters-Global-Sustainability-Awards/273-318234" target="_blank" rel="noopener">Daily Mirror: Dilmah compostable tea bags</a>.</li>
+      <li><a href="https://tradingeconomics.com/european-union/imports/sri-lanka/tea" target="_blank" rel="noopener">Trading Economics: EU imports of Sri Lankan tea</a>.</li>
+      <li><a href="https://www.ft.lk/Sri-Lanka-Packaging-Awards-2024/49-Years-Service-for-Excellence-in-Packaging-Sri-Lanka-Institute-of-Packaging/10593-770376" target="_blank" rel="noopener">Daily FT: Sri Lanka Institute of Packaging</a>.</li>
+      <li class="srcgroup">Packaging and regulation</li>
+      <li value="28"><a href="https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en" target="_blank" rel="noopener">European Commission: Packaging and Packaging Waste Regulation (applies from 12 Aug 2026)</a>; <a href="https://www.foodnavigator.com/Article/2026/08/12/ppwr-timeline/" target="_blank" rel="noopener">FoodNavigator: PPWR timeline</a>.</li>
+      <li><a href="https://www.bakeryandsnacks.com/Article/2026/08/12/ppwr-timeline/" target="_blank" rel="noopener">Bakery &amp; Snacks: compostable tea bags from 12 Feb 2028</a>.</li>
+      <li><a href="https://www.bakermckenzie.com/en/insight/publications/resources/product-risk-radar-articles/eu-packaging-and-packaging-waste-regulation" target="_blank" rel="noopener">Baker McKenzie: EU PPWR key features</a>.</li>
+      <li><a href="https://www.thestar.com.my/news/world/2025/11/04/sri-lanka-ends-free-distribution-of-plastic-shopping-bags" target="_blank" rel="noopener">The Star/Xinhua: Sri Lanka ends free plastic bags</a>; <a href="https://www.eco-business.com/news/sri-lanka-moves-to-curb-plastic-waste-with-bottle-ban-and-bag-fees/" target="_blank" rel="noopener">Eco-Business: Sri Lanka plastic policy</a>.</li>
+      <li><a href="https://www.packaginginsights.com/news/systemiq-earth-action-packaging-data-hub.html" target="_blank" rel="noopener">Systemiq / PackagingInsights: flexible packaging ~40% of plastic packaging waste, ~10% recycled</a>.</li>
     </ol>
   </section>
 
