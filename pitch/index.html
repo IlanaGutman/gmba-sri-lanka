@@ -135,7 +135,7 @@ button.col{cursor:pointer}
 
 
 /* screen 10: video */
-.vidwrap{position:relative;max-width:880px;width:100%}
+.vidwrap{position:relative;max-width:880px;width:100%;margin-inline:auto}
 .vidwrap video{width:100%;max-height:58vh;border-radius:18px;border:1px solid var(--line2);background:#000;display:block}
 .ai{position:absolute;top:12px;left:12px;background:var(--orange);color:#fff;font-weight:800;letter-spacing:.14em;font-size:.66rem;text-transform:uppercase;border-radius:999px;padding:.3em .8em;z-index:2}
 .vidph{display:none;aspect-ratio:16/9;max-height:58vh}
@@ -198,6 +198,8 @@ button.col{cursor:pointer}
 /* ---- content refresh v2 (brief-tipa-v2.md) ---- */
 .stats.two{grid-template-columns:repeat(2,1fr)}
 .stats.one{grid-template-columns:1fr;max-width:340px}
+/* screens 3 and 5: the card spans the same width as the two stat boxes above it */
+.stats.two + .rcard{width:100%}
 .stat .v.txt{font-size:clamp(1.25rem,2.5vw,1.9rem);line-height:1.15}
 .rcard .ln{display:block;position:relative;padding-left:1em;margin-top:.3em}
 .rcard .ln::before{content:"";position:absolute;left:0;top:.6em;width:.4em;height:.4em;border-radius:50%;background:var(--orange)}
