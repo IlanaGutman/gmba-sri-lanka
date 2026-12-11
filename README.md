@@ -5,7 +5,7 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 **Live site:** https://ilanagutman.github.io/gmba-sri-lanka/ · **The pitch:** https://ilanagutman.github.io/gmba-sri-lanka/pitch/
 
 > ### ▶ [Assignment 2: the full presentation (TIPA × MAS Holdings)](https://ilanagutman.github.io/gmba-sri-lanka/assignment2/)
-> All of Assignment 2 in one deck: 20 slides covering Part 1 (items 1–10) and Part 2 (items 1–8), with detailed notes and numbered sources on every slide, and the AI disclosure. Press **N** for the notes; print it (A4 landscape) for the PDF hand-in. Due Tue 15 Dec 2026, 23:30.
+> All of Assignment 2 in one deck: 20 slides covering Part 1 (items 1–10) and Part 2 (items 1–8), with notes on every slide (what we would say, and how we researched it, with numbered sources) and the AI disclosure. Press **N** for the notes; print it (A4 landscape) for the PDF hand-in. Due Tue 15 Dec 2026, 23:30.
 >
 > https://ilanagutman.github.io/gmba-sri-lanka/assignment2/
 
@@ -29,7 +29,7 @@ Each page has yellow **"To add"** boxes. A box says who fills it and what to wri
 
 Twenty slides in the same format and colours as the pitch, in the order of the assignment: Part 1 (items 1–10) on slides 1–10, Part 2 (items 1–8) on slides 11–19, and sources with the AI note on slide 20. The proposed client is **MAS Holdings**: still to confirm with the mentor.
 
-- **Notes:** every slide has detailed notes with source numbers [n]. Press **N** or the **Notes** button to show them. `assignment2/?notes=1#5` opens slide 5 with notes.
+- **Notes:** every slide has notes in two short parts: **What we say** (the script we would present) and **How we researched it** (method and source numbers [n]). Press **N** or the **Notes** button to show them, or open the deck with notes already on: https://ilanagutman.github.io/gmba-sri-lanka/assignment2/?notes=1
 - **PDF for submission:** print the page (Cmd+P, A4 landscape, background graphics on). Each slide prints on its own page, with its notes under it and all tap cards and tabs open.
 - **Team estimates:** the Sri Lanka positions on the culture scales, the Tool 19 scores, the players' stands and the timeline are the team's estimates. The meeting storyline is an illustrative scenario. Each one is labelled on its slide.
 - **Data:** the culture scales, the Tool 19 profile, the Gantt and the Players Map are drawn from small arrays at the bottom of `assignment2/index.html` (`scales('meyer', …)`, `rows`, `tasks`, `P`). Change a number there to move a dot, a bar or a player.
