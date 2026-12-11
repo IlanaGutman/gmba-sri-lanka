@@ -2,7 +2,12 @@
 
 Our team site for the course. We take one Israeli company into the Sri Lankan market and plan the first face-to-face meeting with a client. **Our company is TIPA**, the Israeli compostable-packaging company: garment polybags for Sri Lankan apparel exporters first, tea packaging next.
 
-**Live site:** https://ilanagutman.github.io/gmba-sri-lanka/ · **The pitch:** https://ilanagutman.github.io/gmba-sri-lanka/pitch/ · **Assignment 2 deck:** https://ilanagutman.github.io/gmba-sri-lanka/assignment2/
+**Live site:** https://ilanagutman.github.io/gmba-sri-lanka/ · **The pitch:** https://ilanagutman.github.io/gmba-sri-lanka/pitch/
+
+> ### ▶ [Assignment 2: the full presentation (TIPA × MAS Holdings)](https://ilanagutman.github.io/gmba-sri-lanka/assignment2/)
+> All of Assignment 2 in one deck: 20 slides covering Part 1 (items 1–10) and Part 2 (items 1–8), with detailed notes and numbered sources on every slide, and the AI disclosure. Press **N** for the notes; print it (A4 landscape) for the PDF hand-in. Due Tue 15 Dec 2026, 23:30.
+>
+> https://ilanagutman.github.io/gmba-sri-lanka/assignment2/
 
 ## What is here
 
