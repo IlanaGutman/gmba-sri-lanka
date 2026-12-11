@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIPA × MAS · Assignment 2 · Team Sri Lanka</title>
+<meta name="description" content="Assignment 2: the target client (MAS Holdings) and the roadmap to the face-to-face meeting. 20 slides with notes and references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Same deck format and colours as pitch/index.html (course-kit slide format, Sri Lankan flag).
+   Blue = Israel / TIPA in comparisons, saffron = Sri Lanka / MAS, leaf green = TIPA product. */
+:root{
+  --maroon:#8D153A; --saffron:#F6B13A; --orange:#EB7400; --green:#00534E; --leaf:#5fd38d; --isr:#8fb4ff;
+  --bg:#1c0510; --panel:#2b0a18; --panel2:#3a0f21; --ink:#fff6e8; --muted:#e0c7a4;
+  --line:rgba(246,177,58,.25); --line2:rgba(246,177,58,.55);
+  --fav:#5fd38d; --opp:#ef7d86; --abs:#f2d36b; --unk:#86aef0;
+  --serif:"Playfair Display","Times New Roman",Georgia,serif;
+}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow:hidden}
+body{background:
+  radial-gradient(1000px 560px at 85% -10%,rgba(141,21,58,.55),transparent 60%),
+  radial-gradient(900px 520px at -5% 110%,rgba(0,83,78,.6),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 5L43 24L24 43L5 24Z' fill='none' stroke='%23F6B13A' stroke-opacity='.06'/%3E%3C/svg%3E"),
+  var(--bg)}
+body::before{content:"";position:fixed;top:0;bottom:0;left:0;width:12px;z-index:30;pointer-events:none;
+  background:linear-gradient(90deg,var(--green) 0 50%,var(--orange) 50% 100%);box-shadow:2px 0 0 var(--saffron)}
+
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:8vh 6vw 13vh 7.5vw;overflow-y:auto;
+  opacity:0;visibility:hidden;transform:translateX(60px) scale(.98);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease,visibility 0s}
+.slide.exit-left{transform:translateX(-60px) scale(.98)}
+.slide.dense{justify-content:flex-start}
+.slide > *{flex-shrink:0}
+
+.kicker{color:var(--saffron);letter-spacing:.22em;text-transform:uppercase;font-weight:700;font-size:clamp(.64rem,1.2vw,.84rem)}
+.kicker::before{content:"\25C6";color:var(--orange);margin-right:.6em}
+.kicker .tool{color:var(--leaf);letter-spacing:.12em;margin-left:.6em}
+h1,h2{font-family:var(--serif);font-variant-numeric:lining-nums;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,5.2vw,4.1rem);line-height:1.05;margin:.3em 0 .25em;font-weight:800}
+h2{font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.1;margin:.25em 0 .45em;font-weight:700}
+.gold{background:linear-gradient(100deg,#ffe29a 0%,#F6B13A 40%,#d9900f 70%,#ffe2a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.leaf{color:var(--leaf)} .isr{color:var(--isr)} .sl{color:var(--saffron)}
+.lede{color:var(--muted);font-size:clamp(.95rem,1.8vw,1.25rem);line-height:1.5;max-width:60ch}
+.small{font-size:clamp(.72rem,1.15vw,.85rem);color:var(--muted);line-height:1.45}
+.est{display:inline-block;margin-top:1.2vh;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--orange);border:1px solid rgba(235,116,0,.55);border-radius:999px;padding:.25em .8em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3.4vw;align-items:start}
+.split.wide-l{grid-template-columns:1.25fr .75fr}
+.pill,.est{align-self:flex-start}
+.pill{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:.3em 1em;font-weight:800;letter-spacing:.14em;font-size:clamp(.68rem,1.3vw,.86rem)}
+.pill i{font-style:normal;color:var(--leaf)}
+
+/* tap cards */
+.rcard{background:linear-gradient(160deg,#3d0f24,#2a0915);border:1px solid var(--line);border-radius:14px;padding:clamp(10px,1.3vw,16px);
+  cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;font-size:inherit;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease,border-color .2s,box-shadow .2s}
+.slide.active .rcard{opacity:1;transform:none}
+.rcard:hover,.rcard:focus-visible{border-color:var(--line2);outline:none;box-shadow:0 14px 34px -18px rgba(246,177,58,.55)}
+.rcard .q{display:block;font-weight:800;font-size:clamp(.88rem,1.45vw,1.06rem);color:var(--saffron);line-height:1.25}
+.rcard .a{display:block;visibility:hidden;order:2;font-size:clamp(.76rem,1.2vw,.9rem);line-height:1.42;color:var(--ink);margin-top:.35em}
+.rcard.open .a{visibility:visible}
+.rcard .tap{display:block;order:1;height:0;margin-top:.45em;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rcard.open .tap{visibility:hidden}
+.rcard.open{border-color:var(--line2)}
+.ln{display:block;position:relative;padding-left:1em;margin-top:.25em}
+.ln::before{content:"";position:absolute;left:0;top:.6em;width:.38em;height:.38em;border-radius:50%;background:var(--orange)}
+.ln:first-child{margin-top:0}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.1vw,14px)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:clamp(8px,1.1vw,14px)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:clamp(8px,1.1vw,14px)}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:clamp(8px,1.1vw,14px)}
+
+/* facts */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);margin-bottom:1.6vh}
+.stat{border-radius:14px;padding:clamp(10px,1.4vw,18px);background:linear-gradient(160deg,#3d0f24,#2a0915);border:1px solid var(--line);border-top:4px solid var(--saffron)}
+.stat:nth-child(2){border-top-color:var(--orange)} .stat:nth-child(3){border-top-color:var(--leaf)} .stat:nth-child(4){border-top-color:var(--isr)}
+.stat .v{font-family:var(--serif);font-variant-numeric:lining-nums;font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1;color:var(--saffron)}
+.stat .l{margin-top:.4em;color:var(--muted);font-size:clamp(.74rem,1.25vw,.92rem);line-height:1.3}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,16px);margin-top:2.4vh}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25em}
+.avatar{position:relative;width:clamp(56px,6.6vw,88px);height:clamp(56px,6.6vw,88px);border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#a52450,var(--maroon));border:2px solid var(--saffron);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:clamp(1.1rem,2vw,1.6rem);color:var(--saffron);overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.avatar img:not(.ok){visibility:hidden}
+.person b{font-size:clamp(.8rem,1.3vw,.98rem)}
+.person span{color:var(--muted);font-size:clamp(.68rem,1.1vw,.82rem);line-height:1.3}
+
+/* checklist */
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.1vw,14px)}
+.ck{display:flex;gap:.6em;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:.7em .8em;background:rgba(43,10,24,.7);font-size:clamp(.78rem,1.25vw,.95rem);line-height:1.35}
+.ck::before{content:"\2713";flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;background:rgba(95,211,141,.15);color:var(--leaf);font-weight:900;font-size:.85em}
+.ck.gap::before{content:"!";background:rgba(235,116,0,.2);color:var(--orange)}
+.ck b{color:var(--saffron)}
+
+/* matrices (2x2) */
+.mx{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:6px;max-width:620px;width:100%}
+.mx .ax{font-size:clamp(.62rem,1vw,.76rem);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;display:grid;place-items:center;text-align:center;padding:.3em}
+.mx .ax.v{writing-mode:vertical-rl;transform:rotate(180deg)}
+.mx .cell{position:relative;border-radius:12px;padding:clamp(10px,1.4vw,18px);min-height:clamp(80px,13vh,130px);border:1px solid var(--line);background:rgba(43,10,24,.7);display:flex;flex-direction:column;justify-content:center;gap:.2em}
+.mx .cell b{font-family:var(--serif);font-size:clamp(.95rem,1.7vw,1.3rem)}
+.mx .cell span{font-size:clamp(.7rem,1.1vw,.84rem);color:var(--muted);line-height:1.3}
+.mx .cell.hot{border:2px solid var(--saffron);background:linear-gradient(160deg,#5a1630,#3a0c1e);box-shadow:0 0 0 4px rgba(246,177,58,.12)}
+.mx .cell.hot b{color:var(--saffron)}
+.mx .cell.hot{padding-top:2.4em}
+.pin{position:absolute;top:10px;right:10px;background:var(--saffron);color:#2a0915;font-weight:900;font-size:.62rem;letter-spacing:.12em;border-radius:999px;padding:.25em .7em}
+
+/* lean canvas */
+.canvas{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:6px}
+.cv{border:1px solid var(--line);border-radius:10px;padding:.55em .7em;background:rgba(43,10,24,.75);font-size:clamp(.66rem,1.02vw,.8rem);line-height:1.35}
+.cv h4{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-bottom:.3em}
+.cv.key{background:linear-gradient(160deg,#4a1229,#2e0a19);border-color:var(--line2)}
+.cv.key h4{color:var(--leaf)}
+.cv.prob{grid-column:1/3;grid-row:1/3} .cv.sol{grid-column:3/5;grid-row:1} .cv.met{grid-column:3/5;grid-row:2}
+.cv.uvp{grid-column:5/7;grid-row:1/3} .cv.adv{grid-column:7/9;grid-row:1} .cv.ch{grid-column:7/9;grid-row:2}
+.cv.seg{grid-column:9/11;grid-row:1/3} .cv.cost{grid-column:1/6;grid-row:3} .cv.rev{grid-column:6/11;grid-row:3}
+.cv .hl{display:block;margin-top:.6em;padding-top:.5em;border-top:1px dashed var(--line2);color:var(--saffron);font-family:var(--serif);font-size:1.05em}
+.cv ul{padding-left:1.05em} .cv li{margin-bottom:.15em}
+
+
+/* lean canvas: course layout (Value Proposition over High-Level Concept) */
+.cv.uvp{grid-row:1!important} .cv.hlc{grid-column:5/7;grid-row:2;display:flex;flex-direction:column;justify-content:center}
+.cv.hlc .hl{margin:0;padding:0;border:0}
+.cv.adv{background:rgba(143,177,217,.14)}
+.zoom9a{width:100%;max-width:460px;display:block}
+.pl h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-bottom:.5em}
+.pl p{display:block;padding-left:1.3em;text-indent:-1.3em;font-size:clamp(.74rem,1.15vw,.88rem);line-height:1.4;margin-bottom:.45em}
+.sd{flex:0 0 auto;width:.8em;height:.8em;border-radius:50%;margin-top:.3em;display:inline-block;border:1px solid rgba(0,0,0,.4)}
+.pl p .sd{margin:0 .45em 0 .05em;vertical-align:-.05em;text-indent:0}
+.pert{display:block;width:100%;min-width:820px;max-height:50vh}
+.flow20a{display:block;width:100%;min-width:760px;max-height:44vh}
+.pane.flow{overflow-x:auto}
+.mk{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1px dashed rgba(255,255,255,.45)}
+.mk.pe{border-left-color:var(--saffron)}
+.cv.prob{grid-column:1/3;grid-row:1/3}
+
+/* ERRC */
+.errc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.er{border-radius:12px;padding:.7em .9em;border:1px solid var(--line);background:rgba(43,10,24,.75);font-size:clamp(.74rem,1.15vw,.88rem);line-height:1.4}
+.er h4{font-family:var(--serif);font-size:clamp(1rem,1.7vw,1.25rem);margin-bottom:.2em}
+.er.e h4{color:#f5a05a} .er.r h4{color:#c8e07a} .er.d h4{color:var(--saffron)} .er.c h4{color:var(--leaf)}
+.disr{display:flex;flex-direction:column;gap:6px}
+.dr{display:grid;grid-template-columns:1fr auto;gap:.6em;align-items:center;border:1px solid var(--line);border-radius:10px;padding:.5em .8em;background:rgba(43,10,24,.75);font-size:clamp(.76rem,1.2vw,.9rem)}
+.dr .m{font-weight:900;border-radius:999px;padding:.15em .7em;font-size:.72rem;letter-spacing:.08em}
+.m.no{background:rgba(239,125,134,.18);color:var(--opp)} .m.yes{background:rgba(95,211,141,.16);color:var(--leaf)} .m.mid{background:rgba(242,211,107,.16);color:var(--abs)}
+.verdict{margin-top:1.2vh;border-left:4px solid var(--leaf);background:rgba(0,83,78,.35);border-radius:10px;padding:.7em 1em;font-size:clamp(.82rem,1.35vw,1rem);line-height:1.45}
+.verdict b{color:var(--leaf)}
+
+/* SWOT */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{border-radius:12px;padding:.7em .9em;border:1px solid var(--line);background:rgba(43,10,24,.75);font-size:clamp(.72rem,1.12vw,.86rem);line-height:1.4}
+.sw h4{display:flex;align-items:baseline;gap:.4em;font-family:var(--serif);font-size:clamp(1rem,1.7vw,1.25rem);margin-bottom:.3em}
+.sw h4 i{font-style:normal;font-size:1.5em;line-height:1}
+.sw.s{border-top:4px solid var(--leaf)} .sw.s i{color:var(--leaf)}
+.sw.w{border-top:4px solid var(--orange)} .sw.w i{color:var(--orange)}
+.sw.o{border-top:4px solid var(--saffron)} .sw.o i{color:var(--saffron)}
+.sw.t{border-top:4px solid var(--opp)} .sw.t i{color:var(--opp)}
+.sw ul{padding-left:1.05em} .sw li{margin-bottom:.2em}
+
+/* players map */
+.mapwrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapwrap svg{display:block;width:100%;min-width:760px;max-height:62vh}
+.legend{display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin-top:.8vh;font-size:clamp(.66rem,1.05vw,.8rem);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.4em}
+.sq{width:.9em;height:.9em;border-radius:3px;display:inline-block}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.4vh}
+.tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.5em 1em;font-weight:800;letter-spacing:.06em;font-size:clamp(.66rem,1.1vw,.8rem);cursor:pointer;font-family:inherit}
+.tabs button.on{color:var(--ink);border-color:var(--saffron);background:#4d1430}
+.pane{display:none} .pane.on{display:block}
+
+/* culture scales */
+.scales{display:flex;flex-direction:column;gap:clamp(5px,.9vh,9px);max-width:980px}
+.sc{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,3.2fr) minmax(90px,1fr);gap:.8em;align-items:center;font-size:clamp(.68rem,1.08vw,.84rem)}
+.sc .l{text-align:right;color:var(--muted)} .sc .r{color:var(--muted)}
+.sc .l b,.sc .r b{color:var(--ink);font-weight:700}
+.track{position:relative;height:clamp(18px,2.6vh,24px);border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12));border:1px solid var(--line)}
+.dot{position:absolute;top:50%;width:clamp(14px,1.8vh,18px);height:clamp(14px,1.8vh,18px);border-radius:50%;transform:translate(-50%,-50%);border:2px solid #1c0510;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.dot.il{background:var(--isr)} .dot.lk{background:var(--saffron)}
+.keyrow{display:flex;gap:1.4em;flex-wrap:wrap;margin:.2vh 0 1vh;font-size:clamp(.7rem,1.1vw,.84rem);color:var(--muted)}
+.keyrow span{display:inline-flex;align-items:center;gap:.4em}
+.keyrow .dot{position:static;transform:none;display:inline-block}
+.minimx{display:grid;grid-template-columns:1fr 1fr;gap:2vw;max-width:900px}
+.mm{position:relative;aspect-ratio:1.35;border:1px solid var(--line2);border-radius:12px;background:
+  linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(90deg,var(--line),var(--line)) center/100% 1px no-repeat,rgba(43,10,24,.6)}
+.mm .t,.mm .b,.mm .lf,.mm .rt{position:absolute;font-size:clamp(.56rem,.9vw,.7rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.mm .t{top:6px;left:50%;transform:translateX(-50%)} .mm .b{bottom:6px;left:50%;transform:translateX(-50%)}
+.mm .lf{left:8px;top:50%;transform:translateY(-50%);max-width:22%} .mm .rt{right:8px;top:50%;transform:translateY(-50%);text-align:right;max-width:22%}
+.flagdot{position:absolute;transform:translate(-50%,-50%);font-size:clamp(.62rem,1vw,.76rem);font-weight:800;border-radius:999px;padding:.2em .7em;white-space:nowrap}
+.flagdot.il{background:var(--isr);color:#0e1b38} .flagdot.lk{background:var(--saffron);color:#2a0915} .flagdot.in{background:rgba(255,255,255,.14);color:var(--muted);border:1px dashed var(--muted)}
+.mmcap{font-size:clamp(.68rem,1.05vw,.8rem);color:var(--muted);margin-top:.4em;text-align:center}
+
+/* culture profile (Tool 19) */
+.cp{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(70px,.7fr) repeat(10,minmax(0,1fr)) minmax(70px,.7fr) minmax(180px,3.4fr);gap:3px;align-items:stretch;font-size:clamp(.62rem,1vw,.8rem)}
+.cp .h{font-weight:800;color:var(--saffron);text-align:center;padding:.3em 0;font-size:.95em}
+.cp .dim{font-weight:700;display:flex;align-items:center;padding-right:.4em}
+.cp .pole{color:var(--muted);display:flex;align-items:center;font-size:.92em}
+.cp .pole.r{justify-content:flex-start;padding-left:.3em}
+.cp .c{position:relative;border:1px solid var(--line);background:rgba(43,10,24,.6);min-height:clamp(24px,4.6vh,40px);border-radius:4px}
+.cp .c.t{background:var(--isr)} .cp .c.m{background:var(--saffron)} .cp .c.tm{background:linear-gradient(135deg,var(--isr) 50%,var(--saffron) 50%)}
+.cp .so{display:flex;align-items:center;padding-left:.6em;color:var(--ink);line-height:1.3}
+.cp .so b{color:var(--leaf);margin-right:.3em}
+
+/* storyboard / steps */
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.1vw,14px)}
+.scene{position:relative}
+.scene .tm{display:inline-block;font-family:var(--serif);font-weight:800;color:var(--orange);font-size:clamp(.82rem,1.3vw,1rem);margin-bottom:.1em}
+.road{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.8em;align-items:start;border:1px solid var(--line);border-radius:12px;padding:.6em .8em;background:rgba(43,10,24,.7);font-size:clamp(.74rem,1.18vw,.9rem);line-height:1.38}
+.step .n{width:1.9em;height:1.9em;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.85em}
+.step b{color:var(--saffron)}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.role{border:1px solid var(--line);border-radius:12px;padding:.6em .8em;background:rgba(43,10,24,.7);font-size:clamp(.72rem,1.12vw,.86rem);line-height:1.35}
+.role .tag{display:inline-block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;border-radius:999px;padding:.15em .6em;margin-bottom:.3em}
+.tag.ap{background:rgba(246,177,58,.2);color:var(--saffron)} .tag.ch{background:rgba(95,211,141,.18);color:var(--leaf)} .tag.re{background:rgba(134,174,240,.2);color:var(--unk)} .tag.ga{background:rgba(242,211,107,.16);color:var(--abs)} .tag.co{background:rgba(235,116,0,.2);color:var(--orange)}
+.role b{display:block}
+
+/* do / don't */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd > div{border-radius:12px;padding:.7em .9em;font-size:clamp(.74rem,1.18vw,.9rem);line-height:1.4}
+.dd .do{border:1px solid rgba(95,211,141,.5);background:rgba(0,83,78,.3)}
+.dd .dont{border:1px solid rgba(239,125,134,.5);background:rgba(120,20,40,.3)}
+.dd h4{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35em}
+.dd .do h4{color:var(--leaf)} .dd .dont h4{color:var(--opp)}
+.dd ul{padding-left:1.05em} .dd li{margin-bottom:.2em}
+
+/* objections */
+.obj{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:clamp(7px,1vw,12px)}
+.obj .rcard .num{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:.66rem;margin-bottom:.3em}
+.obj .rcard .q{font-size:clamp(.78rem,1.22vw,.94rem)}
+.obj .rcard .a{font-size:clamp(.7rem,1.06vw,.82rem)}
+.obj .rcard .cul{display:block;color:var(--leaf);font-weight:700;margin-top:.3em}
+
+/* gantt */
+.gantt{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(0,4fr);gap:4px 10px;align-items:center;font-size:clamp(.66rem,1.05vw,.82rem)}
+.gantt .lab{color:var(--ink);text-align:right;line-height:1.2}
+.gantt .lab small{display:block;color:var(--muted);font-size:.85em}
+.gtrack{position:relative;height:clamp(16px,2.4vh,22px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 calc(100%/12 - 1px),rgba(246,177,58,.18) calc(100%/12 - 1px) calc(100%/12))}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:6px;background:linear-gradient(90deg,#a9741a,var(--saffron))}
+.bar.crit{background:linear-gradient(90deg,#9c4a05,var(--orange))}
+.bar.ms{width:12px!important;border-radius:2px;transform:rotate(45deg);top:3px;bottom:3px;background:var(--leaf)}
+.gaxis{position:relative;height:1.4em;color:var(--muted);font-size:.85em}
+.gaxis span{position:absolute;transform:translateX(-50%)}
+.est3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.2vh}
+.e3{border-radius:12px;padding:.55em .8em;border:1px solid var(--line);background:rgba(43,10,24,.75)}
+.e3 .v{font-family:var(--serif);font-weight:800;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1;font-variant-numeric:lining-nums}
+.e3 .l{font-size:clamp(.66rem,1.05vw,.8rem);color:var(--muted);margin-top:.25em;line-height:1.3}
+.e3.mn .v{color:var(--leaf)} .e3.ml .v{color:var(--saffron)} .e3.mx3 .v{color:var(--opp)} .e3.pe{border-color:var(--line2)} .e3.pe .v{color:var(--ink)}
+
+.flow svg{width:100%;height:auto;max-height:40vh;display:block}
+
+/* sources */
+.thanks{font-family:var(--serif);font-size:clamp(1.6rem,3.8vw,2.8rem);font-weight:800;margin:.2em 0 .35em}
+.thanks .dot2{color:var(--orange);margin:0 .25em}
+.srclist{columns:2;column-gap:2.4em;font-size:clamp(.68rem,1.08vw,.82rem);line-height:1.42;color:var(--muted);padding-left:1.6em;margin-bottom:clamp(40px,8vh,90px)}
+.srclist li{break-inside:avoid;margin-bottom:.35em}
+.srclist a{color:#ffd88a;text-underline-offset:2px;overflow-wrap:anywhere}
+.srcgroup{break-inside:avoid;font-weight:800;color:var(--saffron);letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;margin:.6em 0 .3em -1.6em;list-style:none}
+.srcgroup:first-child{margin-top:0}
+.ainote{margin:1vh 0 1.6vh;border-left:4px solid var(--orange);background:rgba(235,116,0,.1);border-radius:10px;padding:.7em 1em;font-size:clamp(.76rem,1.25vw,.92rem);line-height:1.5;max-width:980px}
+.ainote-h{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;color:var(--orange);margin-bottom:.3em}
+
+/* speaker notes (the assignment asks for detailed notes and references) */
+.notes{display:none}
+#notesPanel{position:fixed;left:50%;bottom:calc(3vh + 66px);transform:translate(-50%,20px);width:min(920px,92vw);max-height:42vh;overflow-y:auto;z-index:45;
+  background:rgba(28,5,16,.97);border:1px solid var(--line2);border-top:4px solid var(--leaf);border-radius:14px;padding:1em 1.2em;font-size:clamp(.8rem,1.25vw,.95rem);line-height:1.55;
+  opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s linear .25s;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+#notesPanel.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s,visibility 0s}
+#notesPanel h5{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin-bottom:.5em}
+#notesPanel p{margin-bottom:.6em} #notesPanel .ref{color:var(--saffron);font-weight:700}
+#notesPanel ul{padding-left:1.2em;margin-bottom:.6em}
+
+/* chrome */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:40;background:linear-gradient(90deg,var(--green),var(--orange),var(--saffron));transition:width .5s ease}
+.counter{position:fixed;top:2.4vh;right:3vw;color:var(--muted);font-weight:700;font-size:clamp(.78rem,1.5vw,.95rem);z-index:20;font-variant-numeric:tabular-nums}
+.home{position:fixed;top:2.4vh;left:calc(3vw + 12px);color:var(--muted);text-decoration:none;font-weight:700;font-size:clamp(.74rem,1.4vw,.9rem);z-index:20}
+.home:hover{color:var(--saffron)}
+.part{position:fixed;top:2.4vh;left:50%;transform:translateX(-50%);color:var(--muted);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(.58rem,1vw,.72rem);z-index:20;white-space:nowrap}
+.nav{position:fixed;bottom:3vh;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:46}
+.nav button{background:rgba(58,15,33,.94);color:var(--ink);border:1px solid var(--line2);border-radius:999px;width:52px;height:52px;font-size:1.25rem;cursor:pointer;transition:transform .15s,background .15s;font-family:inherit}
+.nav button:hover{background:#4d1430;transform:scale(1.06)}
+.nav button:disabled{opacity:.35;cursor:default;transform:none}
+.nav #notesBtn{width:auto;padding:0 1.1em;font-size:.74rem;font-weight:800;letter-spacing:.14em}
+.nav #notesBtn.on{border-color:var(--leaf);color:var(--leaf)}
+
+@media (max-width:820px){
+  body::before{width:6px}
+  .slide{padding:8vh 5vw 16vh 6.5vw;justify-content:flex-start}
+  .part{display:none}
+  .split,.split.wide-l{grid-template-columns:1fr;gap:2vh}
+  .team{grid-template-columns:repeat(3,1fr);row-gap:2vh}
+  .stats{grid-template-columns:1fr 1fr}
+  .checks,.g3,.g4,.g5,.story{grid-template-columns:1fr 1fr}
+  .obj{grid-template-columns:1fr 1fr}
+  .canvas{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .canvas .cv{grid-column:auto!important;grid-row:auto!important}
+  .canvas .cv.uvp,.canvas .cv.hlc,.canvas .cv.cost,.canvas .cv.rev{grid-column:1/-1!important}
+  .errc,.swot,.dd,.who,.minimx{grid-template-columns:1fr}
+  .pert{min-width:820px}
+  .sc{grid-template-columns:72px minmax(0,1fr) 72px;gap:.5em}
+  .cpwrap{overflow-x:auto} .cp{min-width:720px}
+  .est3{grid-template-columns:1fr 1fr}
+  .gantt{grid-template-columns:96px minmax(0,1fr)}
+  .srclist{columns:1;margin-bottom:120px}
+  #notesPanel{bottom:calc(3vh + 66px);max-height:50vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.rcard{transition:none!important}
+  .rcard{opacity:1!important;transform:none!important}
+}
+
+/* print: one slide per page, with its notes (handy for a PDF hand-in) */
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{height:auto;overflow:visible;background:#1c0510;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before,.nav,.counter,.home,.part,.progress,#notesPanel{display:none!important}
+  .deck{position:static}
+  .slide{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;display:flex;min-height:auto;overflow:visible;page-break-after:always;break-after:page;padding:6mm 8mm}
+  .rcard{opacity:1!important;transform:none!important}
+  .rcard .a{visibility:visible!important} .rcard .tap{display:none}
+  .pane{display:block!important;margin-bottom:4mm} .tabs{display:none}
+  .notes{display:block;margin-top:4mm;border-top:2px solid var(--leaf);padding-top:3mm;font-size:9pt;line-height:1.4;color:var(--ink)}
+  .notes h5{font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
+  .mapwrap svg,.pert,.flow20a{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<a class="home" href="../index.html">&larr; Team site</a>
+<div class="part" id="part">Part 1 &middot; the client</div>
+<div class="counter" id="counter">1 / 20</div>
+
+<div class="deck" id="deck">
+
+<!-- ===================== PART 1 ===================== -->
+
+  <!-- 1 · item 1: company, names, photos, roles -->
+  <section class="slide active" data-part="Part 1 · the client" aria-label="Slide 1: TIPA and the team">
+    <span class="pill">TIPA <i>&times;</i> MAS HOLDINGS</span>
+    <h1>From first contact to <span class="gold">the first meeting</span></h1>
+    <p class="lede">Assignment 2 &middot; the target client and our roadmap to a face-to-face meeting in Sri Lanka.</p>
+    <div class="team">
+      <div class="person"><span class="avatar">GR<img src="../images/team/goldie.jpg" alt="Goldie Robins" onload="this.classList.add('ok')" onerror="this.remove()"></span><b>Goldie Robins</b><span>CEO</span></div>
+      <div class="person"><span class="avatar">DB<img src="../images/team/davidb.jpg" alt="David Brystowski" onload="this.classList.add('ok')" onerror="this.remove()"></span><b>David Brystowski</b><span>VP Product &amp; GTM</span></div>
+      <div class="person"><span class="avatar">ML<img src="../images/team/mika.jpg" alt="Mika Levron" onload="this.classList.add('ok')" onerror="this.remove()"></span><b>Mika Levron</b><span>VP Operations</span></div>
+      <div class="person"><span class="avatar">DA<img src="../images/team/davida.jpg" alt="David Akrish" onload="this.classList.add('ok')" onerror="this.remove()"></span><b>David Akrish</b><span>VP Strategy &amp; Research</span></div>
+      <div class="person"><span class="avatar">DS<img src="../images/team/dani.jpg" alt="Dani Sofer" onload="this.classList.add('ok')" onerror="this.remove()"></span><b>Dani Sofer</b><span>VP Finance &amp; Analytics</span></div>
+      <div class="person"><span class="avatar">IG<img src="../images/team/ilana.jpg" alt="Ilana Gutman" onload="this.classList.add('ok')" onerror="this.remove()"></span><b>Ilana Gutman</b><span>VP Risk &amp; Legal</span></div>
+    </div>
+    <p class="small" style="margin-top:1.6vh">TIPA Sri Lanka &middot; roles are simulated.</p>
+    <aside class="notes"><h5>Notes &middot; slide 1 (assignment item 1)</h5>
+      <p>We are Team Sri Lanka, presenting as "TIPA Sri Lanka", a simulated country team of TIPA Corp, the Israeli compostable-packaging company (Hod HaSharon, founded 2010) <span class="ref">[12]</span>. Our target client is MAS Holdings, Sri Lanka's largest apparel group <span class="ref">[20]</span>.</p>
+      <ul><li><b>Goldie Robins, CEO:</b> vision, alignment with TIPA management, senior relationships.</li><li><b>David Brystowski, VP Product &amp; GTM:</b> segments (apparel, then tea), pricing, sales funnel.</li><li><b>Mika Levron, VP Operations:</b> factory trials, logistics, converter and distributor onboarding.</li><li><b>David Akrish, VP Strategy &amp; Research:</b> mapping Sri Lankan groups, BOI rules, export standards.</li><li><b>Dani Sofer, VP Finance &amp; Analytics:</b> unit economics (plastic vs. compostable), market sizing.</li><li><b>Ilana Gutman, VP Risk &amp; Legal:</b> payment and currency risk, compliance and certification, cultural pitfalls.</li></ul>
+      <p>The deck follows the order of the assignment: Part 1 (items 1–10) on slides 1–10, Part 2 (items 1–8) on slides 11–19, and sources on slide 20. Press N (or the Notes button) to show these notes.</p></aside>
+  </section>
+
+  <!-- 2 · item 2: rationale for TIPA -->
+  <section class="slide" data-part="Part 1 · the client" aria-label="Slide 2: why TIPA">
+    <div class="kicker">Why this Israeli company</div>
+    <h2>Why <span class="gold">TIPA?</span></h2>
+    <div class="stats">
+      <div class="stat"><div class="v">2010</div><div class="l">founded in Hod HaSharon, Israel</div></div>
+      <div class="stat"><div class="v">~$130M</div><div class="l">raised from investors</div></div>
+      <div class="stat"><div class="v">30+</div><div class="l">countries with customers</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">European acquisitions (2023, 2025)</div></div>
+    </div>
+    <p class="small" style="margin-bottom:.8vh">The six selection criteria from the Class 2 workshop:</p>
+    <div class="checks">
+      <div class="ck"><span><b>Exciting solution:</b> works like plastic, then composts.</span></div>
+      <div class="ck"><span><b>Clients &amp; revenue:</b> brands in 30+ countries (revenue not public).</span></div>
+      <div class="ck"><span><b>Material available:</b> website, certifications, case studies.</span></div>
+      <div class="ck"><span><b>Self-explanatory:</b> &ldquo;a polybag, minus the plastic.&rdquo;</span></div>
+      <div class="ck"><span><b>Sales cycle &lt; 1 year:</b> no new machines, small minimum order.</span></div>
+      <div class="ck gap"><span><b>Access to management:</b> Israeli HQ and founder-CEO; no named contact yet.</span></div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 2 (assignment item 2)</h5>
+      <p><b>Who TIPA is.</b> TIPA Corp was founded in 2010 by Daphna Nissenbaum (CEO) and Tal Neuman. It makes compostable flexible packaging (films, laminates and bags) that behaves like conventional plastic and then breaks down in compost <span class="ref">[12][13]</span>. It has raised about $130M, including a $70M round <span class="ref">[14]</span>, and bought Bio4Pack (Germany, 2023) and SEALPAP (Netherlands, 2025) <span class="ref">[15]</span>. Customers are in 30+ countries <span class="ref">[12]</span>.</p>
+      <p><b>Why we chose it.</b> We scored TIPA against the six criteria from the Class 2 workshop <span class="ref">[1]</span>. It meets five: an exciting, easy-to-explain product; real clients; plenty of public material; and a short sales cycle, because the film runs on existing packing machinery <span class="ref">[19]</span>. The gap we own: we have no named contact in TIPA's management yet (to request through the course network).</p>
+      <p><b>Why Sri Lanka.</b> Apparel is Sri Lanka's #1 export (over US$5bn in 2025), and about US$2.3bn of it goes to the EU and UK <span class="ref">[25][26]</span>, where packaging rules are tightening <span class="ref">[29]</span>. Every garment ships in a plastic polybag <span class="ref">[28]</span>.</p></aside>
+  </section>
+
+  <!-- 3 · item 3: the proposed good -->
+  <section class="slide" data-part="Part 1 · the client" aria-label="Slide 3: the proposed good">
+    <div class="split wide-l">
+      <div>
+        <div class="kicker">The proposed good</div>
+        <h2>A garment polybag, <span class="gold">minus the plastic</span></h2>
+        <p class="lede" style="margin-bottom:1.6vh">Certified home-compostable polybags for MAS's EU &amp; UK brand orders, plus the service that makes the switch easy.</p>
+        <div class="g2">
+          <button type="button" class="rcard"><span class="q">The product</span><span class="a"><span class="ln">Clear, printable, heat-sealable bags; ready-made or on rolls.</span><span class="ln">Home-compostable within 24 weeks (TÜV OK compost HOME).</span></span><span class="tap">Tap for more</span></button>
+          <button type="button" class="rcard"><span class="q">The service</span><span class="a"><span class="ln">Line trial support and a local converter partner.</span><span class="ln">A certification pack the brand can use in its own reporting.</span></span><span class="tap">Tap for more</span></button>
+          <button type="button" class="rcard"><span class="q">The offer</span><span class="a"><span class="ln">One pilot line, one EU/UK brand, one season.</span><span class="ln">First trial roll free (the &ldquo;door opener&rdquo;).</span></span><span class="tap">Tap for more</span></button>
+          <button type="button" class="rcard"><span class="q">Later</span><span class="a"><span class="ln">More MAS plants and brands.</span><span class="ln">Phase 2 in Sri Lanka: tea packaging (Lion Logo tea is packed locally).</span></span><span class="tap">Tap for more</span></button>
+        </div>
+      </div>
+      <svg viewBox="0 0 360 300" role="img" aria-label="Illustration: a folded shirt in a clear compostable bag, with a leaf seal" style="width:100%;max-width:400px;margin:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))">
+        <g fill="#2f9e72"><path d="M20 270c30-50 95-60 120-30-35 35-90 50-120 30z"/><path d="M220 285c30-45 95-50 115-20-35 30-90 40-115 20z" opacity=".85"/></g>
+        <g transform="translate(70 50)"><rect x="10" y="20" width="200" height="170" rx="10" fill="#f4ead8"/><path d="M10 20h200v30H10z" fill="#e8dcc4"/><path d="M80 20l30 36 30-36" fill="#fff6e8" stroke="#cdbb98" stroke-width="2"/><path d="M110 56v134" stroke="#d8c7a6" stroke-width="2"/><circle cx="110" cy="86" r="3" fill="#b9a37a"/><circle cx="110" cy="118" r="3" fill="#b9a37a"/><circle cx="110" cy="150" r="3" fill="#b9a37a"/></g>
+        <rect x="56" y="40" width="248" height="210" rx="14" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>
+        <path d="M56 66h248" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M78 84l18-18M278 224l14-14" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(206 196)"><rect width="92" height="36" rx="18" fill="#00534E" stroke="#5fd38d" stroke-width="2"/><path d="M18 26c0-11 9-16 17-16-1 10-8 16-17 16z" fill="#5fd38d"/><text x="42" y="23" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="800" fill="#effff6">HOME</text></g>
+      </svg>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 3 (assignment item 3)</h5>
+      <p><b>The good.</b> Our lead product is TIPA's compostable garment polybag: clear, printable and heat-sealable, sold as ready-made bags or on rolls <span class="ref">[13]</span>. TIPA's home-compostable materials are certified (TÜV Austria OK compost HOME, BPI, OK compost INDUSTRIAL) and break down in a home composter within 24 weeks <span class="ref">[12][13]</span>. The film runs on standard packing machinery <span class="ref">[19]</span>, so MAS needs no new equipment.</p>
+      <p><b>The service around it</b> matters as much as the bag: a supported line trial, a local converter in Sri Lanka (candidates: Printcare / Packages Lanka <span class="ref">[33]</span>), and the certification documents the EU/UK brand needs for its own sustainability reporting.</p>
+      <p><b>The offer.</b> A gradual plan, as the tools advise <span class="ref">[2]</span>: one pilot line, for one brand, for one season, with the first trial roll free. Fashion references: Scotch &amp; Soda and Apiece Apart use TIPA polybags <span class="ref">[16]</span>, and C&amp;A and Levi's tested them in the Fashion for Good pilot <span class="ref">[17]</span>.</p>
+      <p><b>Phase 2</b> (not for MAS): compostable tea packaging, because Lion Logo tea must be packed in Sri Lanka.</p></aside>
+  </section>
+
+  <!-- 4 · item 4: target client + rationale (Tool 6) -->
+  <section class="slide dense" data-part="Part 1 · the client" aria-label="Slide 4: the target client, MAS Holdings">
+    <div class="kicker">Target client <span class="tool">Tool 6 &middot; ten KPIs for successful engagement</span></div>
+    <h2>Our client: <span class="gold">MAS Holdings</span></h2>
+    <div class="stats">
+      <div class="stat"><div class="v">1987</div><div class="l">founded in Sri Lanka; now a ~$2bn group</div></div>
+      <div class="stat"><div class="v">~79k</div><div class="l">employees in 14 countries</div></div>
+      <div class="stat"><div class="v">40%</div><div class="l">revenue from sustainable products in 2024</div></div>
+      <div class="stat"><div class="v">50% &rarr; 75%</div><div class="l">its targets for 2025 and 2030: a gap to close</div></div>
+    </div>
+    <div class="g5">
+      <button type="button" class="rcard"><span class="q">1 &middot; A real need</span><span class="a">MAS&rsquo;s own criteria count a compostable polybag towards a &ldquo;sustainable product&rdquo;.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">2 &middot; No new wheel</span><span class="a">A drop-in swap on the existing packing line.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">3 &middot; A champion</span><span class="a">The group sustainability team, owner of Plan for Change.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">4 &middot; Expectations</span><span class="a">One plant, one brand, one season; ~6 months; 2 TIPA people on site.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">5 &middot; Gradual plan</span><span class="a">Free trial roll &rarr; paid pilot &rarr; seasonal supply.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">6 &middot; Patience</span><span class="a">Wait a week for answers; push gently on agreed dates.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">7 &middot; Status updates</span><span class="a">A monthly one-page status note to the champion.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">8 &middot; Success defined</span><span class="a">Line speed as plastic, zero seal failures, brand sign-off. Next: second plant.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">9 &middot; The WOW</span><span class="a">The same bag, shown half-composted in soil.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">10 &middot; Personal</span><span class="a">MAS already partners with an Israeli firm: Kornit (2025).</span><span class="tap">Tap</span></button>
+    </div>
+    <span class="est">Proposed &middot; to confirm with the mentor</span>
+    <aside class="notes"><h5>Notes &middot; slide 4 (assignment item 4, Tool 6)</h5>
+      <p><b>Who MAS is.</b> MAS Holdings started in 1987 with 26 machines and 60 people and is now a roughly two-billion-dollar apparel group, built by the Amalean brothers <span class="ref">[20]</span>. It operates in 14 countries and manufactures in ten <span class="ref">[21]</span>, with about 78,700 permanent employees in 2024 <span class="ref">[20]</span>. Customers include Marks &amp; Spencer, Nike, Gap, PVH and Victoria's Secret <span class="ref">[24]</span>.</p>
+      <p><b>Why now.</b> MAS reports that 40% of its 2024 revenue came from sustainable products, up from 34% in 2023, against its own target of 50% for 2025 <span class="ref">[37]</span> and 75% for 2030 <span class="ref">[22]</span>. MAS is behind its own target, so anything that helps a garment qualify has value now.</p>
+      <p><b>The ten KPIs of Tool 6 (Dotan 2023) <span class="ref">[2]</span>, applied to MAS:</b></p>
+      <ul><li><b>1, real need:</b> MAS's product criteria list "polybags used for garment packaging is compostable" (or 100% recycled) <span class="ref">[21]</span>.</li>
+      <li><b>2, don't reinvent the wheel:</b> TIPA film runs on standard packing machinery <span class="ref">[19]</span>.</li>
+      <li><b>3, champion:</b> the group sustainability team. MAS also says merchandisers and customer-facing teams decide packaging with the brands <span class="ref">[21]</span>, so a merchandiser is our second ally.</li>
+      <li><b>4, expectations (time, effort, scope):</b> one plant making EU/UK orders, one brand, one season, about six months (slide 19), and two TIPA people (Operations, Product) on site for the trial.</li>
+      <li><b>5, gradual plan:</b> a free first roll as the "door opener", then a paid pilot, then a seasonal supply contract.</li>
+      <li><b>6–7, commitment and updates:</b> fixed review dates and a proactive monthly note.</li>
+      <li><b>8, success and what happens next:</b> measurable pilot criteria, agreed in advance; if met, the second plant and second brand.</li>
+      <li><b>9, WOW:</b> a compost demo of the bag (home compost in up to 24 weeks <span class="ref">[13]</span>).</li>
+      <li><b>10, everything is personal:</b> MAS ACME USA signed a strategic partnership with Israel's Kornit Digital in May 2025 <span class="ref">[24]</span>.</li></ul>
+      <p><b>Alternatives considered:</b> Brandix and Hirdaramani (also sustainability leaders <span class="ref">[27]</span>) and Dilmah (tea, phase 2). We chose MAS for its scale, its written packaging criteria, its target gap and the Israeli precedent. To confirm with the mentor, as the assignment asks.</p></aside>
+  </section>
+
+  <!-- 5 · item 5: Lean canvas (Tool 7) -->
+  <section class="slide dense" data-part="Part 1 · the client" aria-label="Slide 5: Lean canvas">
+    <div class="kicker">Lean canvas for MAS <span class="tool">Tool 7 &middot; Maurya (2010), in product terms</span></div>
+    <h2>The business on <span class="gold">one page</span></h2>
+    <div class="canvas">
+      <div class="cv prob key"><h4>Problem</h4><ul><li>MAS is at 40% sustainable revenue vs. 50% target (2025).</li><li>Polybags are one of the main plastics in its plants.</li><li>The brand nominates packaging: MAS can&rsquo;t switch alone.</li><li>EU/UK brands are cutting clothing plastic.</li></ul></div>
+      <div class="cv sol key"><h4>Solution</h4><ul><li>Certified home-compostable polybag.</li><li>Made locally by a converter.</li><li>Certification pack for the brand.</li></ul></div>
+      <div class="cv met"><h4>Key metrics</h4><ul><li>Line speed vs. plastic</li><li>Seal failures / 1,000 bags</li><li>Brands signed off</li><li>Kg per month</li></ul></div>
+      <div class="cv uvp key"><h4>Value proposition</h4>Runs on your packing line like plastic, and helps your garments meet your own &ldquo;sustainable product&rdquo; criteria.</div>
+      <div class="cv hlc"><h4>High-level concept</h4><span class="hl">&ldquo;The polybag, minus the plastic.&rdquo;</span></div>
+      <div class="cv adv"><h4>Unfair advantage</h4>Home-compostable certified film, clear and sealable like plastic, with fashion references.</div>
+      <div class="cv ch"><h4>Channels</h4>Embassy / chambers / JAAF intro &rarr; sustainability team &rarr; brand packaging team (TIPA Europe).</div>
+      <div class="cv seg key"><h4>Customer segments</h4><ul><li><b>MAS</b> plants making EU/UK orders.</li><li><b>Its brands</b> (e.g. M&amp;S).</li><li>Early adopters: premium and &ldquo;sustainable&rdquo; lines.</li><li>Later: Brandix, Hirdaramani; tea.</li></ul></div>
+      <div class="cv cost"><h4>Cost structure</h4>Film production; shipping to Colombo; converter margin; certification; on-site pilot support; free first roll.</div>
+      <div class="cv rev"><h4>Revenue streams</h4>Film and bags sold per kg at a premium over plastic; pilot &rarr; seasonal supply contract; more plants and brands.</div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 5 (assignment item 5, Tool 7)</h5>
+      <p>We filled Ash Maurya's Lean Canvas <span class="ref">[3]</span> for one client, MAS, in the course's "product terms" layout: Problem; Solution over Key Metrics; Value Proposition over High-Level Concept; Unfair Advantage over Channels; Customer Segments; then Cost and Revenue. As in the course template, the four highlighted boxes are Problem, Solution, Value Proposition and Customer Segments.</p>
+      <ul><li><b>Problem:</b> MAS reached 40% of revenue from sustainable products in 2024, against 50% targeted for 2025 <span class="ref">[37]</span>. A University of Moratuwa study names polybags, thread cones and hangers as the main plastics in Sri Lankan garment plants <span class="ref">[28]</span>. Packaging is customer-nominated <span class="ref">[21]</span>. Brands such as M&amp;S are moving clothing packaging to paper <span class="ref">[38]</span>.</li>
+      <li><b>Value proposition:</b> tied to MAS's own criteria, which list a compostable polybag as one way a product counts as more sustainable <span class="ref">[21]</span>.</li>
+      <li><b>Unfair advantage:</b> certifications <span class="ref">[12]</span> and fashion references <span class="ref">[16][17]</span>. Paper is the brands' other route, but it is not transparent; clarity is what a polybag is for.</li>
+      <li><b>Revenue and cost:</b> TIPA does not publish prices. In 2016 its CEO said compostable film might cost one-and-a-half to two times conventional plastic <span class="ref">[18]</span>, so we start with premium lines.</li></ul>
+      <p>Key metrics are what MAS will judge the pilot on; they are also the "success defined" of Tool 6, KPI 8.</p></aside>
+  </section>
+
+  <!-- 6 · item 6: connection to environment (Tool 8) -->
+  <section class="slide" data-part="Part 1 · the client" aria-label="Slide 6: the solution and its environment">
+    <div class="kicker">Solution &amp; environment <span class="tool">Tool 8 &middot; Bolless &amp; Shohet Radom (2021)</span></div>
+    <h2>A <span class="gold">competitive</span> solution: we must prove what&rsquo;s unique</h2>
+    <div class="split">
+      <div class="mx">
+        <div></div><div class="ax">Other solutions exist</div><div class="ax">No other solutions</div>
+        <div class="ax v">Stand-alone</div>
+        <div class="cell hot"><span class="pin">TIPA</span><b>Competitive solution</b><span>Check uniqueness</span></div>
+        <div class="cell"><b>Creates a new market</b><span>Check if there is a need</span></div>
+        <div class="ax v">Dependent</div>
+        <div class="cell"><b>Complementary</b><span>Check how to interface</span></div>
+        <div class="cell"><b>Partial solution</b><span>Needs complementary solutions</span></div>
+      </div>
+      <div class="g2" style="grid-auto-rows:1fr">
+        <button type="button" class="rcard"><span class="q">Other solutions</span><span class="a"><span class="ln">Recycled-content polybags (MAS accepts these too).</span><span class="ln">Paper bags; other compostables (PLA, cellulose).</span></span><span class="tap">Tap for more</span></button>
+        <button type="button" class="rcard"><span class="q">Our uniqueness</span><span class="a"><span class="ln">Home-compostable <i>and</i> clear like plastic.</span><span class="ln">Runs on the existing line.</span></span><span class="tap">Tap for more</span></button>
+        <button type="button" class="rcard"><span class="q">Stand-alone?</span><span class="a">Yes on the line. But it leans on a local converter and the brand&rsquo;s approval.</span><span class="tap">Tap for more</span></button>
+        <button type="button" class="rcard"><span class="q">So we&hellip;</span><span class="a">Bring the converter and the brand into the plan from day one.</span><span class="tap">Tap for more</span></button>
+      </div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 6 (assignment item 6, Tool 8)</h5>
+      <p><b>Other solutions exist.</b> MAS's own criteria accept either a compostable or a 100% recycled polybag <span class="ref">[21]</span>, so recycled polybags are a direct alternative. Other compostable materials are on the market too: NatureWorks' PLA has been sold in the region, including Sri Lanka, through Natur-Tec since 2014 <span class="ref">[34]</span>, and Futamura sells NatureFlex cellulose films <span class="ref">[35]</span>. So TIPA sits in the <b>Competitive</b> quadrant, and the tool tells us to <b>check uniqueness</b>.</p>
+      <p><b>Our uniqueness:</b> home-compostable certification (no industrial facility needed; PLA is mainly industrially compostable <span class="ref">[34]</span>), clarity and sealing like plastic, and no new machines <span class="ref">[12][19]</span>.</p>
+      <p><b>Honest caveat:</b> the bag works on its own on the line, but the deal depends on two outside players: a local converter (to make bags in Sri Lanka) and the brand (which nominates packaging <span class="ref">[21]</span>). That is why our roadmap includes both from the start.</p></aside>
+  </section>
+
+  <!-- 7 · item 7: Agenda matrix (Tool 9, 9a) -->
+  <section class="slide dense" data-part="Part 1 · the client" aria-label="Slide 7: agenda matrix">
+    <div class="kicker">Client&rsquo;s agenda <span class="tool">Tool 9 &middot; Bolless &amp; Horn (2019) &middot; Tool 9a &middot; Bolless, Ronen &amp; Mitrani (2020)</span></div>
+    <h2>A <span class="gold">window of opportunity</span></h2>
+    <div class="split">
+      <div>
+        <div class="mx">
+          <div></div><div class="ax">Peripheral business</div><div class="ax">Core business</div>
+          <div class="ax v">High org. attention</div>
+          <div class="cell hot"><span class="pin">MAS</span><b>Window of opportunity</b><span>Packaging is peripheral, but sustainability is high on MAS&rsquo;s agenda.</span></div>
+          <div class="cell"><b>Lucky one</b></div>
+          <div class="ax v">Low org. attention</div>
+          <div class="cell"><b>Lost battle</b></div>
+          <div class="cell"><b>Hidden opportunity</b></div>
+        </div>
+      </div>
+      <div>
+        <p class="small" style="margin-bottom:.5vh"><b class="sl">Tool 9a &middot; zoom: effort over time</b></p>
+        <svg class="zoom9a" viewBox="0 0 420 250" role="img" aria-label="Agenda matrix zoom: effort over time for each quadrant; for a window of opportunity the effort is low now and rises later">
+          <g font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700">
+            <path d="M34 14V222H410" fill="none" stroke="#e0c7a4" stroke-width="1.5"/>
+            <text x="14" y="120" fill="#e0c7a4" transform="rotate(-90 14 120)" text-anchor="middle">Effort</text>
+            <text x="222" y="242" fill="#e0c7a4" text-anchor="middle">Time &rarr;</text>
+            <path d="M40 40H404" stroke="#ef7d86" stroke-width="2" stroke-dasharray="6 5"/><text x="150" y="33" fill="#ef7d86">Lost battle: always high</text>
+            <path d="M40 206H404" stroke="#5fd38d" stroke-width="2" stroke-dasharray="6 5"/><text x="150" y="220" fill="#5fd38d">Lucky one: always low</text>
+            <path d="M40 52C70 150 150 190 260 196" fill="none" stroke="#86aef0" stroke-width="2" stroke-dasharray="6 5"/><text x="48" y="120" fill="#86aef0">Hidden opportunity</text><text x="48" y="134" fill="#86aef0">high first, then easier</text>
+            <path d="M170 198C280 196 360 160 400 52" fill="none" stroke="#F6B13A" stroke-width="3"/>
+            <circle cx="196" cy="197" r="7" fill="#F6B13A" stroke="#1c0510" stroke-width="2"/>
+            <text x="186" y="182" fill="#F6B13A" text-anchor="end">MAS now</text>
+            <text x="404" y="74" fill="#F6B13A" text-anchor="end">Window: effort rises</text><text x="404" y="88" fill="#F6B13A" text-anchor="end">as the window closes</text>
+          </g>
+        </svg>
+        <div class="road" style="margin-top:.8vh">
+          <div class="step"><span class="n">!</span><span><b>Why it closes:</b> MAS must reach 50% by 2025 and 75% by 2030; brands are already choosing paper or recycled bags.</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 7 (assignment item 7, Tools 9 &amp; 9a)</h5>
+      <p><b>Tool 9, the Agenda Matrix</b> (Bolless &amp; Horn 2019 <span class="ref">[1]</span>) has two axes: is our topic <i>core or peripheral</i> to the client's business, and does it get <i>high or low organizational attention</i>.</p>
+      <p><b>Peripheral.</b> MAS's core business is designing and making apparel. It sources almost all packaging from outside suppliers, and packaging is mostly chosen by the customer brand <span class="ref">[21]</span>.</p>
+      <p><b>High organizational attention.</b> Plan for Change targets 75% of revenue from sustainable products by 2030 <span class="ref">[22]</span>; MAS reported 40% in 2024 against 50% for 2025 <span class="ref">[37]</span>; it has an SBTi-verified net-zero target for 2048 <span class="ref">[23]</span>; and its product criteria name compostable polybags explicitly <span class="ref">[21]</span>. → <b>Window of Opportunity.</b></p>
+      <p><b>Tool 9a, the zoom</b> (Bolless, Ronen &amp; Mitrani 2020 <span class="ref">[1]</span>) draws the effort needed over time for each quadrant: a lost battle stays costly, a lucky one stays easy, a hidden opportunity is hard at first and gets easier, and a <b>window of opportunity is easy now and gets harder</b> as the window closes. For us the window closes because MAS and its brands will lock in other answers: recycled polybags, which also meet MAS's criteria <span class="ref">[21]</span>, or paper, which M&amp;S already uses for some menswear <span class="ref">[38]</span>. That is why the plan moves this season.</p>
+      <p><b>Risk:</b> if attention drops (for example, a cost squeeze), the case slides towards "Lost battle". Our answer is a pilot small enough to survive a tight budget.</p></aside>
+  </section>
+
+  <!-- 8 · item 8: blue ocean or disruptive (Tools 10, 10a) -->
+  <section class="slide dense" data-part="Part 1 · the client" aria-label="Slide 8: blue ocean or disruptive">
+    <div class="kicker">Blueish or disruptive? <span class="tool">Tools 10 &amp; 10a</span></div>
+    <h2><span class="gold">Blueish</span>, not disruptive</h2>
+    <div class="split">
+      <div>
+        <p class="small" style="margin-bottom:.6vh"><b class="sl">Tool 10 &middot; ERRC grid</b> (Kim &amp; Mauborgne, 2005)</p>
+        <div class="errc">
+          <div class="er e"><h4>Eliminate</h4>Plastic left after use; microplastics; the need for new machines.</div>
+          <div class="er r"><h4>Raise</h4>The garment&rsquo;s sustainability score; the brand&rsquo;s readiness for EU rules.</div>
+          <div class="er d"><h4>Reduce</h4>Landfill waste; time the brand spends proving its packaging claims.</div>
+          <div class="er c"><h4>Create</h4>A home-compostable &ldquo;unboxing&rdquo; for the shopper; local compostable supply in Sri Lanka.</div>
+        </div>
+      </div>
+      <div>
+        <p class="small" style="margin-bottom:.6vh"><b class="sl">Tool 10a &middot; disruptive test</b> (Christensen, 1997)</p>
+        <div class="disr">
+          <div class="dr">Cheaper<span class="m no">NO &middot; 1.5&ndash;2&times;</span></div>
+          <div class="dr">Simpler<span class="m yes">YES &middot; drop-in</span></div>
+          <div class="dr">Lower performance<span class="m mid">SIMILAR</span></div>
+          <div class="dr">Less maintenance<span class="m yes">YES &middot; same machines</span></div>
+          <div class="dr">Shorter learning curve<span class="m yes">YES</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="verdict"><b>Verdict:</b> TIPA creates new value (the end-of-life story) on an existing line, but at a higher price. That is a blue-ocean move for premium lines, not a low-cost disruption.</div>
+    <aside class="notes"><h5>Notes &middot; slide 8 (assignment item 8, Tools 10 &amp; 10a)</h5>
+      <p><b>Tool 10, Blue Ocean ERRC</b> <span class="ref">[4]</span>: we listed what TIPA eliminates, reduces, raises and creates compared with the standard plastic polybag. The value created is at the end of life: a home-compostable bag the shopper can put in the compost <span class="ref">[13]</span>, and help for the brand with the EU's tightening packaging rules <span class="ref">[29]</span>.</p>
+      <p><b>Tool 10a, Christensen</b> <span class="ref">[5]</span>: a disruptive product is cheaper, simpler and "good enough". TIPA is simpler to adopt (no new machines <span class="ref">[19]</span>) but <b>not cheaper</b>: in 2016 its CEO put compostable film at roughly 1.5–2× the price of plastic <span class="ref">[18]</span>. Performance is close to plastic, although the Fashion for Good pilot found some adjustments were needed for fashion use <span class="ref">[17]</span>, so we mark it "similar".</p>
+      <p><b>Conclusion:</b> "blueish". We compete on new value, not on price, so we start with premium and sustainable product lines, where packaging is a small share of the cost.</p></aside>
+  </section>
+
+  <!-- 9 · item 9: SWOT (Tool 11) -->
+  <section class="slide dense" data-part="Part 1 · the client" aria-label="Slide 9: SWOT">
+    <div class="kicker">TIPA &amp; its solution, in reference to MAS <span class="tool">Tool 11 &middot; SWOT</span></div>
+    <h2>SWOT, <span class="gold">from MAS&rsquo;s side of the table</span></h2>
+    <div class="swot">
+      <div class="sw s"><h4><i>S</i>trengths</h4><ul><li>Certified home-compostable, clear, sealable film</li><li>Runs on existing machines; small minimum order</li><li>Fashion references (Scotch &amp; Soda, Apiece Apart, Fashion for Good pilot)</li><li>~$130M backing; growing European base</li></ul></div>
+      <div class="sw o"><h4><i>O</i>pportunities</h4><ul><li>MAS&rsquo;s criteria already name compostable polybags</li><li>MAS at 40% vs. its 50% (2025) and 75% (2030) targets</li><li>MAS already partners with an Israeli firm (Kornit)</li><li>~115 municipal compost plants in Sri Lanka (Pilisaru)</li><li>Later: other MAS plants, Brandix, tea</li></ul></div>
+      <div class="sw w"><h4><i>W</i>eaknesses</h4><ul><li>Price premium (~1.5&ndash;2&times; plastic, 2016)</li><li>No presence, partner or contact in Sri Lanka yet</li><li>Revenue not public</li><li>Fashion pilot needed some adjustments</li></ul></div>
+      <div class="sw t"><h4><i>T</i>hreats</h4><ul><li>Recycled polybags also meet MAS&rsquo;s criteria</li><li>Brands nominate packaging; some move to paper</li><li>EU rules push recyclability more than composting</li><li>Cheaper compostables (PLA) already in the region</li><li>Weak waste separation; currency and payment risk</li></ul></div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 9 (assignment item 9, Tool 11)</h5>
+      <p>A SWOT of TIPA and its solution <i>in reference to MAS</i>, as the assignment asks. Strengths and weaknesses are internal to TIPA; opportunities and threats come from MAS and its environment.</p>
+      <ul><li><b>Strengths:</b> certifications <span class="ref">[12]</span>; standard machinery <span class="ref">[19]</span>; fashion references <span class="ref">[16][17]</span>; funding and acquisitions <span class="ref">[14][15]</span>.</li>
+      <li><b>Weaknesses:</b> price premium <span class="ref">[18]</span>; TIPA's sales teams cover North America, Europe and Australia/NZ, with no public sign of Sri Lanka <span class="ref">[12]</span>; revenue not public; the Fashion for Good pilot found adjustments were needed <span class="ref">[17]</span>.</li>
+      <li><b>Opportunities:</b> MAS's product criteria <span class="ref">[21]</span>; MAS's gap to its own targets <span class="ref">[37][22]</span>; the Kornit–MAS partnership as an Israeli precedent <span class="ref">[24]</span>; Sri Lanka's Pilisaru programme built over a hundred municipal compost plants <span class="ref">[42]</span>, a possible local end-of-life route.</li>
+      <li><b>Threats:</b> recycled polybags count equally in MAS's criteria <span class="ref">[21]</span>; customer nomination of packaging <span class="ref">[21]</span>, and M&amp;S has moved some menswear packaging to paper <span class="ref">[38]</span>; the EU's PPWR centres on recyclability and recycled content, and compostability is required only for a few listed formats <span class="ref">[29][43]</span>; PLA via Natur-Tec <span class="ref">[34]</span>; many Sri Lankan compost plants struggle with poor waste separation <span class="ref">[42]</span>. On currency (Risk &amp; Legal lens): MAS earns in US dollars from exports, so we quote in USD and ask for standard export payment terms, for example a letter of credit for the first order.</li></ul></aside>
+  </section>
+
+  <!-- 10 · item 10: players map (Tool 12, 12a) -->
+  <section class="slide dense" data-part="Part 1 · the client" aria-label="Slide 10: players map">
+    <div class="kicker">The client and its environment <span class="tool">Tools 12 &amp; 12a &middot; Bolless &amp; Shlisel (2004)</span></div>
+    <h2>Players <span class="gold">map</span></h2>
+    <div class="tabs" data-tabs>
+      <button type="button" class="on" data-p="pm12">Map (Tool 12)</button>
+      <button type="button" data-p="pm12a">Internal &amp; external players (Tool 12a)</button>
+    </div>
+    <div class="pane on" data-pane="pm12">
+      <div class="mapwrap"><svg id="pmap" viewBox="0 0 1000 520" role="img" aria-label="Players map: the solution in the centre, MAS as the customer, its brands and shoppers, businesses, associations and public bodies around it, each coloured by its stand on plastic polybags"></svg></div>
+      <div class="legend">
+        <span><b>Colour = stand on the pain:</b></span><span><i class="sq" style="background:#b5cf86"></i>In favour</span><span><i class="sq" style="background:#e0a0a0"></i>Oppose</span><span><i class="sq" style="background:#f4ee8a"></i>Abstain</span><span><i class="sq" style="background:#8fb1d9"></i>Unknown</span>
+        <span><b>Shape:</b> &#9733; client &middot; &#9650; business &middot; &#9679; NGO / association &middot; &#9632; public org.</span><span><b>Size</b> = influence (little / mild / significant)</span>
+      </div>
+    </div>
+    <div class="pane" data-pane="pm12a">
+      <div class="split">
+        <div class="pl"><h4>Internal players (inside MAS&rsquo;s supply chain)</h4>
+          <p><i class="sd" style="background:#8fb1d9"></i><b>Key officers:</b> Chairman / Group CEO, division heads &mdash; approve</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>Champion:</b> group sustainability team (Plan for Change)</p>
+          <p><i class="sd" style="background:#f4ee8a"></i><b>Merchandisers</b> for EU/UK brands &mdash; decide packaging with the brand</p>
+          <p><i class="sd" style="background:#e0a0a0"></i><b>Purchasing:</b> packaging procurement &mdash; cost per unit</p>
+          <p><i class="sd" style="background:#8fb1d9"></i><b>Plant operations:</b> the packing line</p>
+          <p><i class="sd" style="background:#e0a0a0"></i><b>Existing competing suppliers:</b> current polybag makers; recycled-bag and paper suppliers</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>Existing complementary suppliers:</b> local converters and printers</p>
+        </div>
+        <div class="pl"><h4>External players</h4>
+          <p><i class="sd" style="background:#b5cf86"></i><b>International:</b> Asian Development Bank (plastic policy work)</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>National agencies:</b> Central Environmental Authority (polythene rules); <i class="sd" style="background:#8fb1d9"></i>SL Standards Institution</p>
+          <p><i class="sd" style="background:#8fb1d9"></i><b>Regional / municipal:</b> local councils and their compost plants</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>Israeli agencies:</b> Embassy of Israel (New Delhi, accredited to Sri Lanka); Ministry of Economy &amp; Industry</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>Target-country agencies:</b> Embassy of Sri Lanka in Israel; EDB; BOI</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>Bi-national:</b> Israel&ndash;Sri Lanka Chamber of Commerce</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>TIPA success stories:</b> Scotch &amp; Soda, Apiece Apart, Fashion for Good pilot</p>
+          <p><i class="sd" style="background:#b5cf86"></i><b>MAS with an Israeli firm:</b> Kornit Digital &times; MAS ACME (2025)</p>
+        </div>
+      </div>
+    </div>
+    <span class="est">Stands are the team&rsquo;s assessment before meeting anyone</span>
+    <aside class="notes"><h5>Notes &middot; slide 10 (assignment item 10, Tools 12 &amp; 12a)</h5>
+      <p>The map follows Bolless &amp; Shlisel <span class="ref">[8]</span> exactly: <b>the solution</b> in the centre; <b>shape</b> = type of player (star = client, triangle = business, circle = NGO, rectangle = public organization); <b>size</b> = influence (little, mild, significant); <b>colour</b> = the player's stand on the pain (green in favour, red oppose, yellow abstain, blue unknown), in the course's colours. As in the course example, which shows both "the customer" and "the patient", we show MAS as the customer, its brands as the customer's customer, and the shopper as the end user.</p>
+      <ul><li><b>MAS (in favour, significant):</b> its criteria name compostable polybags <span class="ref">[21]</span> and it is behind its own target <span class="ref">[37]</span>.</li>
+      <li><b>EU/UK brands (abstain, significant):</b> they nominate packaging <span class="ref">[21]</span>; M&amp;S is moving some clothing packaging to paper and recycled plastic <span class="ref">[38]</span>.</li>
+      <li><b>Businesses:</b> current polybag suppliers and competing films (recycled, PLA, paper) oppose <span class="ref">[34]</span>; a local converter is a complementary supplier and in favour if it partners with us <span class="ref">[33]</span>; Kornit is MAS's Israeli reference <span class="ref">[24]</span>.</li>
+      <li><b>NGOs and associations:</b> JAAF, the apparel exporters' association; the Sri Lanka Institute of Packaging <span class="ref">[32]</span>; Fashion for Good, which ran the compostable polybag pilot <span class="ref">[17]</span>; the Israel–Sri Lanka Chamber of Commerce, chaired by the Israel-Asia Chamber's president <span class="ref">[40]</span>.</li>
+      <li><b>Public bodies:</b> the EU (PPWR, mainly recyclability, so "abstain" <span class="ref">[29][43]</span>); Sri Lanka's Central Environmental Authority, which enforces the polythene regulations <span class="ref">[41]</span>; local councils running compost plants (Pilisaru) <span class="ref">[42]</span>; the Embassy of Sri Lanka in Israel <span class="ref">[9]</span>, EDB and BOI; the Embassy of Israel in New Delhi, whose ambassador is accredited to Sri Lanka <span class="ref">[39]</span>, with Israel's Ministry of Economy; and the Asian Development Bank <span class="ref">[36]</span>.</li></ul>
+      <p><b>Tool 12a</b> (second tab) lists every category the course asks for: internal players (key officers, purchasing, champions, competing and complementary suppliers) and external ones (international, national, regional, Israeli and target-country agencies, bi-national organizations, and success stories of both TIPA and MAS).</p></aside>
+  </section>
+
+<!-- ===================== PART 2 ===================== -->
+
+  <!-- 11 · part 2 item 1 (inputs): Tools 17, 17a, 17b, 18 -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 11: culture tools, Meyer and Trompenaars">
+    <div class="kicker">Culture inputs <span class="tool">Tools 17, 17a, 17b, 18</span></div>
+    <h2>Israel and Sri Lanka on <span class="gold">the culture scales</span></h2>
+    <div class="keyrow"><span><i class="dot il"></i>Israel</span><span><i class="dot lk"></i>Sri Lanka (our placement)</span></div>
+    <div class="tabs" data-tabs>
+      <button type="button" class="on" data-p="p17">Culture Map &middot; Meyer</button>
+      <button type="button" data-p="p17ab">Matrices 17a / 17b</button>
+      <button type="button" data-p="p18">7 dimensions &middot; Trompenaars</button>
+    </div>
+    <div class="pane on" data-pane="p17">
+      <div class="scales" id="meyer"></div>
+    </div>
+    <div class="pane" data-pane="p17ab">
+      <div class="minimx">
+        <div><div class="mm"><span class="t">Low-context</span><span class="b">High-context</span><span class="lf">Direct feedback</span><span class="rt">Indirect feedback</span>
+          <span class="flagdot il" style="left:20%;top:70%">Israel</span><span class="flagdot in" style="left:66%;top:66%">India</span><span class="flagdot lk" style="left:74%;top:80%">Sri Lanka</span></div>
+          <p class="mmcap">17a &middot; Context &amp; feedback</p></div>
+        <div><div class="mm"><span class="t">Expressive</span><span class="b">Unexpressive</span><span class="lf">Confrontational</span><span class="rt">Avoids confrontation</span>
+          <span class="flagdot il" style="left:24%;top:24%">Israel</span><span class="flagdot in" style="left:66%;top:20%">India</span><span class="flagdot lk" style="left:74%;top:60%">Sri Lanka</span></div>
+          <p class="mmcap">17b &middot; Expressiveness &amp; confrontation</p></div>
+      </div>
+    </div>
+    <div class="pane" data-pane="p18">
+      <div class="scales" id="tromp"></div>
+    </div>
+    <span class="est">Sri Lanka is not in Meyer or the Tool 18 chart: India as a proxy, adjusted with the Embassy lecture</span>
+    <aside class="notes"><h5>Notes &middot; slide 11 (Part 2 item 1: the inputs to Tool 19)</h5>
+      <p><b>Tool 17, Erin Meyer's Culture Map</b> <span class="ref">[6]</span>: eight scales. Israel's positions follow Meyer's book: very direct negative feedback, very egalitarian, confrontational. Sri Lanka is not in the book, so we started from India (high-context, indirect, hierarchical, relationship-based) and adjusted with what we saw in the Embassy's guest lecture <span class="ref">[9]</span> and the course briefing <span class="ref">[10]</span>: formal, modest, harmony-seeking, top-down, time-flexible. Positions marked for persuading and deciding are our estimates.</p>
+      <p><b>Tools 17a and 17b</b> (Meyer, pp. 72 and 204): on the course charts Israel sits in "direct feedback / high-context" and in "expressive / confrontational". India sits in "indirect / high-context" and "expressive / avoids confrontation". We place Sri Lanka near India on 17a, and lower (less expressive) on 17b, because the Embassy speaker's style was calm, modest and reserved <span class="ref">[9]</span>. This is a tendency, not a verdict on every person.</p>
+      <p><b>Tool 18, Trompenaars' 7 dimensions</b> <span class="ref">[7]</span>: the course chart shows Israel, China, Ethiopia, Slovenia and Argentina, but not Sri Lanka or India. Israel's scores are read from the chart (universalist, individualist, specific, achievement-oriented, internal control). Sri Lanka's are our estimates: more particularist and communitarian, diffuse (business and personal life mix), ascription (age and title matter) and synchronic time. These feed the corporate profile on the next slide.</p></aside>
+  </section>
+
+  <!-- 12 · part 2 item 1: corporate culture profile (Tool 19) -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 12: corporate culture profile">
+    <div class="kicker">Corporate culture profile <span class="tool">Tool 19 &middot; Bolless &amp; Shlisel (2015)</span></div>
+    <h2>TIPA vs. MAS: <span class="gold">where the gaps are</span></h2>
+    <div class="keyrow"><span><i class="dot il"></i>TIPA (Israeli scale-up)</span><span><i class="dot lk"></i>MAS (Sri Lankan group)</span></div>
+    <div class="cpwrap"><div class="cp" id="cp"></div></div>
+    <span class="est">Team assessment from Tools 17&ndash;18, MAS&rsquo;s own reports and the Embassy lecture</span>
+    <aside class="notes"><h5>Notes &middot; slide 12 (Part 2 item 1, Tool 19, 20% of Part 2)</h5>
+      <p>Tool 19 compares <b>corporate</b> cultures on five scales from 1 to 10 <span class="ref">[8]</span>. Our scores and the evidence:</p>
+      <ul><li><b>Decision-making (TIPA 4, MAS 8):</b> TIPA is a founder-led scale-up where teams decide fast. MAS is a large group founded and chaired by the Amalean family <span class="ref">[20]</span>, in a culture with high power distance <span class="ref">[9][10]</span>. Final approval is likely to sit at the top.</li>
+      <li><b>Communication (TIPA 8 direct, MAS 3):</b> Israeli "dugri" vs. Sri Lankan indirectness, where "we will try" can mean maybe <span class="ref">[6][9]</span>.</li>
+      <li><b>Work nucleus (TIPA 6, MAS 3):</b> Israel scores individualist in Tool 18 <span class="ref">[7]</span>; MAS describes its strategy in collective terms ("Lives", "Planet") <span class="ref">[22]</span>.</li>
+      <li><b>Work currency (TIPA 7 task, MAS 3 relationship):</b> trust in Sri Lanka builds through relationships, tea and meals before terms <span class="ref">[9][10]</span>.</li>
+      <li><b>Risk (TIPA 8 seeking, MAS 5):</b> MAS does innovate (for example, the Kornit partnership <span class="ref">[24]</span>), but as a two-billion-dollar supplier to global brands it protects reliability. So: a small, low-risk pilot.</li></ul>
+      <p>The right-hand column turns each gap into a behaviour for the meeting (slides 14–16).</p></aside>
+  </section>
+
+  <!-- 13 · part 2 item 2: engagement strategy + contacts -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 13: initial engagement strategy and contacts">
+    <div class="kicker">Initial engagement <span class="tool">Tools 6, 13, 14 + mentor</span></div>
+    <h2>Warm intro, <span class="gold">then a small yes</span></h2>
+    <div class="split">
+      <div class="road">
+        <div class="step"><span class="n">1</span><span><b>Gate openers (Tool 14):</b> our mentor, the Embassy of Sri Lanka in Israel and the Israel&ndash;Sri Lanka Chamber introduce us to JAAF, EDB and MAS.</span></div>
+        <div class="step"><span class="n">2</span><span><b>Warm introduction</b> to MAS&rsquo;s group sustainability office, ideally with the introducer in copy.</span></div>
+        <div class="step"><span class="n">3</span><span><b>In parallel:</b> TIPA&rsquo;s Europe team approaches one MAS brand (e.g. M&amp;S packaging team).</span></div>
+        <div class="step"><span class="n">4</span><span><b>Send ahead:</b> a one-page brief, samples and the agenda, a week before the visit.</span></div>
+        <div class="step"><span class="n">5</span><span><b>Face-to-face</b> in Sri Lanka: head office, then a plant visit.</span></div>
+      </div>
+      <div class="who">
+        <div class="role"><span class="tag ap">Approves</span><b>Group CEO / Chairman&rsquo;s office</b>Final yes; we meet them with our CEO.</div>
+        <div class="role"><span class="tag ch">Champion</span><b>Head of Group Sustainability</b>Owns Plan for Change 2030.</div>
+        <div class="role"><span class="tag re">Recommends</span><b>Merchandising head, EU/UK accounts</b>Brings the brand on board.</div>
+        <div class="role"><span class="tag ga">Gathers</span><b>Packaging / procurement lead</b>Checks price, specs, suppliers.</div>
+        <div class="role"><span class="tag co">Co-decides</span><b>Brand packaging manager</b>Nominates the bag.</div>
+        <div class="role"><span class="tag ch">Partner</span><b>Local converter (MD)</b>Makes bags in Sri Lanka.</div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:1vh">Roles only. No names of real people without their consent.</p>
+    <aside class="notes"><h5>Notes &middot; slide 13 (Part 2 item 2, 10%)</h5>
+      <p><b>Strategy: a warm introduction, then a small, low-risk yes.</b> Sri Lankan business tends to run on trusted networks and introductions <span class="ref">[9][10]</span>, and foreign firms usually enter through local partners <span class="ref">[31]</span>. Tool 14 lists the gate openers: diplomats, bilateral and local chambers, alumni and experienced Israeli business people <span class="ref">[2]</span>. For us: the Embassy of Sri Lanka in Israel <span class="ref">[9]</span>; the Israel–Sri Lanka Chamber of Commerce, whose chair (also president of the Israel-Asia Chamber) met Sri Lanka's EDB in 2023 <span class="ref">[40]</span>; and the Embassy of Israel in New Delhi, whose ambassador is accredited to Sri Lanka <span class="ref">[39]</span>. Tool 13 advises a gradual plan with a free first step for clients who are careful about spending <span class="ref">[2]</span>.</p>
+      <p><b>The brand track runs in parallel</b>, because MAS says packaging is mainly nominated by the customer brand <span class="ref">[21]</span>. TIPA already has European sales teams <span class="ref">[12]</span>.</p>
+      <p><b>Contacts by role</b> (the decision roles from our client page): Approves = group leadership; Champion = sustainability head; Recommends = merchandising (MAS says merchandisers and customer-facing teams play a key role in packaging <span class="ref">[21]</span>); Gathers = packaging and procurement; Co-decides = the brand. We name roles, not people, because the site is public and the course asks for consent.</p>
+      <p><b>Send material early:</b> business guides advise sending the company background and agenda before the meeting <span class="ref">[31]</span>. To confirm with the mentor: who signs the first email, and whether the Embassy will join the first meeting.</p></aside>
+  </section>
+
+  <!-- 14 · part 2 item 3: storyteller of the F2F meeting -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 14: storyteller of the meeting">
+    <div class="kicker">The planned F2F meeting <span class="tool">Tools + diplomat + mentor</span></div>
+    <h2>The meeting, <span class="gold">scene by scene</span></h2>
+    <div class="story">
+      <button type="button" class="rcard scene"><span class="tm">Day &minus;7</span><span class="q">Prepare</span><span class="a">Agenda and samples sent. Poya day and holidays checked. Who attends from MAS confirmed.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">0:00</span><span class="q">Arrive</span><span class="a">Five minutes early. &ldquo;Ayubowan&rdquo;, cards with both hands, senior person first.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">0:05</span><span class="q">Tea &amp; their story</span><span class="a">Accept tea. Ask how MAS grew from 26 machines in 1987.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">0:20</span><span class="q">Their priorities</span><span class="a">&ldquo;Which of your EU/UK brands are asking for plastic-free packaging?&rdquo;</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">0:35</span><span class="q">Our story</span><span class="a">Bag on the table. Short deck. The half-composted bag (the WOW).</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">0:50</span><span class="q">The small yes</span><span class="a">One line, one brand, one season. First roll free.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">1:05</span><span class="q">Plant walk</span><span class="a">See the packing line. Let the timing stretch.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard scene"><span class="tm">Evening</span><span class="q">Dinner &amp; gift</span><span class="a">Accept the dinner. Family, not terms. Gift with both hands.</span><span class="tap">Tap</span></button>
+    </div>
+    <span class="est">Illustrative scenario</span>
+    <aside class="notes"><h5>Notes &middot; slide 14 (Part 2 item 3, 20%)</h5>
+      <p>An illustrative storyline of the first meeting at MAS's head office near Colombo, followed by a plant visit, built from the tools, the Embassy lecture and the course briefing <span class="ref">[2][9][10]</span>. Timings are a plan, not a promise: meetings in Sri Lanka often start late and run long <span class="ref">[9]</span>.</p>
+      <ul><li><b>Day −7:</b> send the agenda and a one-page brief <span class="ref">[31]</span>; check Poya (full-moon) holidays <span class="ref">[31]</span>.</li>
+      <li><b>Arrival:</b> be five minutes early (Tool 14 <span class="ref">[2]</span>); greet with "Ayubowan" ("may you live long"); exchange cards with both hands; address the most senior person first <span class="ref">[9][10]</span>.</li>
+      <li><b>Tea and their story:</b> MAS began in 1987 with 26 machines and 60 people <span class="ref">[20]</span>. Asking about this shows respect and lets the host lead.</li>
+      <li><b>Their priorities first</b> (Tool 6: a real need, focus on the partner). We ask softly, never "why do you still use plastic?".</li>
+      <li><b>Our story:</b> short, visual and hands-on: the bag, the certification, a composting demo.</li>
+      <li><b>The small yes:</b> a free first roll and one pilot line. We don't push for a signature in the room.</li>
+      <li><b>Evening:</b> relationship before terms; the gift is given at dinner, outside the office <span class="ref">[9]</span>.</li></ul>
+      <p>The same scenes appear in our 60-second culture video (Maya and Mr. Perera, illustrative characters).</p></aside>
+  </section>
+
+  <!-- 15 · part 2 item 4: breaking the ice -->
+  <section class="slide" data-part="Part 2 · the meeting" aria-label="Slide 15: breaking the ice">
+    <div class="kicker">Breaking the ice <span class="tool">Tools + diplomat + mentor</span></div>
+    <h2>Ayubowan, <span class="gold">then listen</span></h2>
+    <div class="split">
+      <div class="g2" style="grid-auto-rows:1fr">
+        <button type="button" class="rcard"><span class="q">1 &middot; The greeting</span><span class="a">Palms together at the chest, a small bow, &ldquo;Ayubowan&rdquo;. Senior person first.</span><span class="tap">Tap</span></button>
+        <button type="button" class="rcard"><span class="q">2 &middot; Tea</span><span class="a">Always accept. Praise the Ceylon tea; ask where it&rsquo;s from.</span><span class="tap">Tap</span></button>
+        <button type="button" class="rcard"><span class="q">3 &middot; Their journey</span><span class="a">&ldquo;From 26 machines in 1987 to today: how did it start?&rdquo;</span><span class="tap">Tap</span></button>
+        <button type="button" class="rcard"><span class="q">4 &middot; A shared link</span><span class="a">Israel&ndash;Sri Lanka ties; the Embassy&rsquo;s visit to our class; Kornit.</span><span class="tap">Tap</span></button>
+      </div>
+      <div class="dd">
+        <div class="do"><h4>Do</h4><ul><li>Let the host set the pace</li><li>Ask about family and the business&rsquo;s history</li><li>Thank them for their time</li><li>Smile; keep your voice calm</li></ul></div>
+        <div class="dont"><h4>Avoid</h4><ul><li>Jumping to the pitch</li><li>Politics, religion, ethnic topics</li><li>Israeli jokes and gestures</li><li>Interrupting or correcting a senior person</li></ul></div>
+      </div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 15 (Part 2 item 4, 5%)</h5>
+      <p><b>The greeting:</b> "Ayubowan" means "may you live long". It is said with palms pressed together at the chest and a slight bow, greeting the most senior person first <span class="ref">[9][10]</span>.</p>
+      <p><b>Tea:</b> hospitality comes before business, and tea is part of the opening <span class="ref">[9][10]</span>. Ceylon tea is a source of national pride and a safe, warm topic.</p>
+      <p><b>Their journey:</b> MAS's founding story (1987, 26 machines, 60 people <span class="ref">[20]</span>) is a respectful opener that invites the senior host to speak first.</p>
+      <p><b>A shared link:</b> the Embassy's guest lecture in our course <span class="ref">[9]</span>, and MAS's partnership with an Israeli company, Kornit <span class="ref">[24]</span>.</p>
+      <p><b>Avoid:</b> Tool 13 warns that Israeli gestures "will not work everywhere" <span class="ref">[2]</span>. Sensitive subjects (politics, religion, the civil war) are best left to the host. Confrontation and interrupting a senior person cost face in a harmony-seeking culture <span class="ref">[6][9]</span>.</p></aside>
+  </section>
+
+  <!-- 16 · part 2 item 5: dress code, roles, presentation style -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 16: dress code, roles and presentation style">
+    <div class="kicker">Dress, roles, style <span class="tool">Tool 14 + diplomat + mentor</span></div>
+    <h2>Formal, <span class="gold">calm and in order of rank</span></h2>
+    <div class="g3" style="grid-auto-rows:auto">
+      <div class="role" style="padding:.9em 1em"><span class="tag ap">Dress code</span><b>Overdressed beats underdressed</b><span class="ln">Men: dark suit; tie optional in the heat.</span><span class="ln">Women: suit or modest dress; a saree is local formal wear.</span><span class="ln">Covered shoulders; little jewellery.</span></div>
+      <div class="role" style="padding:.9em 1em"><span class="tag ch">Who travels</span><b>Three people, rank matched</b><span class="ln"><b style="display:inline">CEO</b> speaks to the Chairman / CEO.</span><span class="ln"><b style="display:inline">VP Product</b> shows the bag.</span><span class="ln"><b style="display:inline">VP Operations</b> leads the plant walk.</span></div>
+      <div class="role" style="padding:.9em 1em"><span class="tag re">Back office</span><b>Ready on call</b><span class="ln"><b style="display:inline">VP Risk &amp; Legal:</b> certification, terms, payment.</span><span class="ln"><b style="display:inline">VP Finance:</b> price and ROI sheet.</span><span class="ln"><b style="display:inline">VP Strategy:</b> culture brief, notes.</span></div>
+    </div>
+    <div class="dd" style="margin-top:1.2vh">
+      <div class="do"><h4>Presentation style</h4><ul><li>Six slides at most; samples on the table</li><li>Their story first, ours second</li><li>Numbers printed, handed over with both hands</li><li>Pauses: silence is fine</li></ul></div>
+      <div class="dont"><h4>Not our usual Israeli style</h4><ul><li>No hard close in the room</li><li>No &ldquo;yes or no?&rdquo; questions</li><li>No first names until invited</li><li>No phones on the table</li></ul></div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 16 (Part 2 item 5, 5%)</h5>
+      <p><b>Dress:</b> "over-dressed is always better than under-dressed" (Tool 14 <span class="ref">[2]</span>). The Embassy speaker dressed formally <span class="ref">[9]</span>. A suit is standard; in the heat a tie is often optional. Women dress modestly, and the saree is the local formal equivalent <span class="ref">[10]</span>.</p>
+      <p><b>Roles, matched to rank:</b> in a hierarchical culture, the visiting delegation's seniority signals how seriously we take the client <span class="ref">[6]</span>. Our CEO leads and speaks to the most senior MAS person. Product and Operations handle the demo and the plant. Risk &amp; Legal, Finance and Strategy stay ready on call, with documents prepared (certifications, draft pilot terms, price sheet).</p>
+      <p><b>Presentation style:</b> Meyer places Israel at the direct, confrontational end and South Asian cultures at the indirect, harmony end <span class="ref">[6]</span>. So we slow down, present application-first (samples, a factory example), leave room for silence, and never force a yes or no in front of others. The Embassy talk itself modelled the style: clean slides, little history and much business, modest and grateful <span class="ref">[9]</span>.</p></aside>
+  </section>
+
+  <!-- 17 · part 2 item 6: deliverables -->
+  <section class="slide" data-part="Part 2 · the meeting" aria-label="Slide 17: what we bring">
+    <div class="kicker">What we bring <span class="tool">Tools + mentor</span></div>
+    <h2>Things they can <span class="gold">touch</span></h2>
+    <div class="g3">
+      <button type="button" class="rcard"><span class="q">&#128085; Product samples</span><span class="a">A folded shirt in a TIPA bag; a sample roll for a line test.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">&#127793; The WOW jar</span><span class="a">A bag at 0, 8 and 16 weeks in compost: seeing is believing.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">&#128196; Certification pack</span><span class="a">TÜV OK compost HOME, BPI, test reports, in English.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">&#128203; One-page pilot offer</span><span class="a">Scope, timeline, success criteria, free first roll. No contract yet.</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">&#128218; Brochure &amp; cases</span><span class="a">Printed brochure; fashion case studies (Scotch &amp; Soda, Apiece Apart, Fashion for Good).</span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="q">&#127873; A modest gift</span><span class="a">Something from Israel, wrapped in TIPA film, given with both hands at dinner. Check with the Embassy first.</span><span class="tap">Tap</span></button>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 17 (Part 2 item 6, 5%)</h5>
+      <ul><li><b>Samples:</b> our product is physical and self-explanatory, so the strongest argument is a bag the host can hold. A sample roll lets operations test it on a real line <span class="ref">[13][19]</span>.</li>
+      <li><b>The WOW (Tool 6, KPI 9) <span class="ref">[2]</span>:</b> a small display showing the same bag breaking down in compost over time. Home composting takes up to 24 weeks <span class="ref">[13]</span>, so we prepare it in advance.</li>
+      <li><b>Certification pack:</b> TÜV Austria OK compost HOME, BPI and OK compost INDUSTRIAL certificates <span class="ref">[12]</span>, ready for the brand's compliance team. This is Ilana's (Risk &amp; Legal) deliverable.</li>
+      <li><b>One-page pilot offer:</b> a gradual plan with a free first step (Tool 13) <span class="ref">[2]</span>.</li>
+      <li><b>Brochure and cases:</b> success stories of similar organizations (Tool 16) <span class="ref">[2][16][17]</span>.</li>
+      <li><b>Gift:</b> modest, given with both hands, at the meal rather than in the boardroom <span class="ref">[9][10]</span>. We check the choice with the Embassy, because religion and diet vary across Sri Lanka's communities.</li></ul></aside>
+  </section>
+
+  <!-- 18 · part 2 item 7: scenarios & responses (Tool 15) -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 18: scenarios and responses">
+    <div class="kicker">Scenarios &amp; responses <span class="tool">Tool 15 &middot; Dotan (2023)</span></div>
+    <h2>Ten hard answers, <span class="gold">ten soft replies</span></h2>
+    <div class="tabs" data-tabs>
+      <button type="button" class="on" data-p="o15">Ten responses (Tool 15)</button>
+      <button type="button" data-p="o20a">Scenario flow chart (Tool 20a)</button>
+    </div>
+    <div class="pane on" data-pane="o15">
+    <div class="obj">
+      <button type="button" class="rcard"><span class="num">1</span><span class="q">&ldquo;Not a priority.&rdquo;</span><span class="a">&ldquo;Of course. Which brand programmes <i>are</i> your priority?&rdquo; Link the bag to the 50% target.<span class="cul">Never push back in front of others.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">2</span><span class="q">&ldquo;No budget.&rdquo;</span><span class="a">First roll free. Premium lines only, where the bag is a tiny share of the cost.<span class="cul">Offer, don&rsquo;t argue.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">3</span><span class="q">&ldquo;Will it work on our machines?&rdquo;</span><span class="a">A supported line trial with our VP Operations on site.<span class="cul">Show, then explain.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">4</span><span class="q">&ldquo;We have no data on this.&rdquo;</span><span class="a">We bring it: cost per garment, line speed, a brand case.<span class="cul">Printed, both hands.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">5</span><span class="q">&ldquo;Whose project is it?&rdquo;</span><span class="a">Propose the sustainability team as owner, with one merchandiser.<span class="cul">Let the senior person assign.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">6</span><span class="q">&ldquo;Call me in six months.&rdquo;</span><span class="a">&ldquo;May we send samples now, so they&rsquo;re tested by then?&rdquo; Agree a date.<span class="cul">Patience, but push gently.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">7</span><span class="q">&ldquo;We know our business.&rdquo;</span><span class="a">&ldquo;You do. We only know bags. Where could a bag help you most?&rdquo;<span class="cul">Modesty wins face.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">8</span><span class="q">&ldquo;Come back when the brand asks.&rdquo;</span><span class="a">Offer a joint call with the brand; TIPA Europe is already talking to it.<span class="cul">Bring the decider to them.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">9</span><span class="q">&ldquo;We tried compostable. It failed.&rdquo;</span><span class="a">Ask what failed. Explain home-compostable film and the pilot changes.<span class="cul">Listen first, never blame.</span></span><span class="tap">Tap</span></button>
+      <button type="button" class="rcard"><span class="num">10</span><span class="q">&ldquo;Let&rsquo;s talk synergy, not innovation.&rdquo;</span><span class="a">Agree: a local converter partnership; joint reporting for the 2030 plan.<span class="cul">Partners, not vendors.</span></span><span class="tap">Tap</span></button>
+    </div>
+    <p class="small" style="margin-top:1vh"><b class="sl">And the soft yes:</b> &ldquo;Interesting. We will try.&rdquo; &rarr; &ldquo;Thank you. What would make testing easiest for your team?&rdquo;</p>
+    </div>
+    <div class="pane flow" data-pane="o20a">
+      <svg class="flow20a" viewBox="0 0 1000 272" role="img" aria-label="Flow chart of meeting scenarios: five yes or no questions, each no answer leading to a prepared response, and all yes answers leading to an agreed pilot"><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="none" stroke="#e0c7a4" stroke-width="1.5"/></marker></defs><g font-family="Segoe UI,system-ui,sans-serif" font-size="12.5" font-weight="700" text-anchor="middle"><rect x="8" y="88" width="104" height="44" rx="10" fill="#f4c7cc" stroke="#8D153A" stroke-width="1.5"/><text x="60" y="106" fill="#2a0915">F2F meeting:</text><text x="60" y="122" fill="#2a0915">their reaction</text><path d="M112 110H113" class="ar"/><path d="M175 62L235 110L175 158L115 110Z" fill="#f4ee8a" stroke="#7a6a10" stroke-width="1.5"/><text x="175" y="106" fill="#2a0915">A priority</text><text x="175" y="122" fill="#2a0915">this season?</text><path d="M175 158V212" class="ar"/><text x="183" y="186" fill="#e0c7a4" text-anchor="start" font-size="11">No</text><rect x="107" y="214" width="136" height="46" rx="10" fill="#b8e6b0" stroke="#2f7a3a" stroke-width="1.5"/><text x="175" y="233" fill="#123d1a" font-size="11.5">Show the 40% → 50%</text><text x="175" y="249" fill="#123d1a" font-size="11.5">gap it helps close</text><text x="239" y="102" fill="#e0c7a4" text-anchor="start" font-size="11">Yes</text><path d="M235 110H268" class="ar"/><path d="M330 62L390 110L330 158L270 110Z" fill="#f4ee8a" stroke="#7a6a10" stroke-width="1.5"/><text x="330" y="106" fill="#2a0915">Budget</text><text x="330" y="122" fill="#2a0915">available?</text><path d="M330 158V212" class="ar"/><text x="338" y="186" fill="#e0c7a4" text-anchor="start" font-size="11">No</text><rect x="262" y="214" width="136" height="46" rx="10" fill="#b8e6b0" stroke="#2f7a3a" stroke-width="1.5"/><text x="330" y="233" fill="#123d1a" font-size="11.5">First roll free;</text><text x="330" y="249" fill="#123d1a" font-size="11.5">premium lines first</text><text x="394" y="102" fill="#e0c7a4" text-anchor="start" font-size="11">Yes</text><path d="M390 110H423" class="ar"/><path d="M485 62L545 110L485 158L425 110Z" fill="#f4ee8a" stroke="#7a6a10" stroke-width="1.5"/><text x="485" y="106" fill="#2a0915">Runs on</text><text x="485" y="122" fill="#2a0915">our lines?</text><path d="M485 158V212" class="ar"/><text x="493" y="186" fill="#e0c7a4" text-anchor="start" font-size="11">Not sure</text><rect x="417" y="214" width="136" height="46" rx="10" fill="#b8e6b0" stroke="#2f7a3a" stroke-width="1.5"/><text x="485" y="233" fill="#123d1a" font-size="11.5">Supported line trial</text><text x="485" y="249" fill="#123d1a" font-size="11.5">(VP Operations on site)</text><text x="549" y="102" fill="#e0c7a4" text-anchor="start" font-size="11">Yes</text><path d="M545 110H578" class="ar"/><path d="M640 62L700 110L640 158L580 110Z" fill="#f4ee8a" stroke="#7a6a10" stroke-width="1.5"/><text x="640" y="106" fill="#2a0915">Is there</text><text x="640" y="122" fill="#2a0915">an owner?</text><path d="M640 158V212" class="ar"/><text x="648" y="186" fill="#e0c7a4" text-anchor="start" font-size="11">No</text><rect x="572" y="214" width="136" height="46" rx="10" fill="#b8e6b0" stroke="#2f7a3a" stroke-width="1.5"/><text x="640" y="233" fill="#123d1a" font-size="11.5">Suggest sustainability</text><text x="640" y="249" fill="#123d1a" font-size="11.5">+ one merchandiser</text><text x="704" y="102" fill="#e0c7a4" text-anchor="start" font-size="11">Yes</text><path d="M700 110H733" class="ar"/><path d="M795 62L855 110L795 158L735 110Z" fill="#f4ee8a" stroke="#7a6a10" stroke-width="1.5"/><text x="795" y="106" fill="#2a0915">Brand</text><text x="795" y="122" fill="#2a0915">on board?</text><path d="M795 158V212" class="ar"/><text x="803" y="186" fill="#e0c7a4" text-anchor="start" font-size="11">No</text><rect x="727" y="214" width="136" height="46" rx="10" fill="#b8e6b0" stroke="#2f7a3a" stroke-width="1.5"/><text x="795" y="233" fill="#123d1a" font-size="11.5">Joint call with the brand</text><text x="795" y="249" fill="#123d1a" font-size="11.5">(TIPA Europe)</text><text x="859" y="102" fill="#e0c7a4" text-anchor="start" font-size="11">Yes</text><path d="M855 110H866" class="ar"/><rect x="868" y="84" width="126" height="52" rx="10" fill="#b8e6b0" stroke="#2f7a3a" stroke-width="1.5"/><text x="931" y="106" fill="#123d1a">Agree pilot line,</text><text x="931" y="122" fill="#123d1a">brand and date</text></g></svg>
+      <p class="small" style="margin-top:.6vh">Replies 6&ndash;10 (&ldquo;call me in 6 months&rdquo;, &ldquo;we know our business&rdquo;, &ldquo;it didn&rsquo;t work&rdquo;, &ldquo;synergy&rdquo;, &ldquo;no data&rdquo;) can come at any step: the answer is in the cards, and we return to the same question.</p>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 18 (Part 2 item 7, Tool 15, 25%)</h5>
+      <p>Tool 15 lists ten challenging replies to prepare for <span class="ref">[2]</span>. For each, we wrote a response for MAS and a cultural rule for <i>how</i> to say it.</p>
+      <ul><li><b>1, not a priority:</b> connect to what <i>is</i> a priority: MAS is at 40% of revenue from sustainable products against 50% for 2025 <span class="ref">[37]</span> and 75% for 2030 <span class="ref">[22]</span>.</li>
+      <li><b>2, no funding:</b> a free first roll; premium lines first <span class="ref">[18]</span>.</li>
+      <li><b>3, technophobia:</b> film runs on standard machines <span class="ref">[19]</span>; a supported trial.</li>
+      <li><b>4, unanalysed data:</b> Dani's cost-per-garment sheet; line metrics.</li>
+      <li><b>5, no ownership:</b> suggest an owner (sustainability team), but let the senior person decide: hierarchy <span class="ref">[6][9]</span>.</li>
+      <li><b>6, "call me in six months":</b> agree a concrete date and send samples now. Tool 14: "patience and persistence pay off" <span class="ref">[2]</span>.</li>
+      <li><b>7, "I know everything":</b> modesty and respect for experience. In high power-distance cultures, a senior host should not lose face <span class="ref">[6]</span>.</li>
+      <li><b>8, "come back when ready":</b> here it means "when the brand asks". MAS says packaging is customer-nominated <span class="ref">[21]</span>, so we bring the brand.</li>
+      <li><b>9, "it didn't work":</b> the Fashion for Good pilot found adjustments were needed <span class="ref">[17]</span>; acknowledge it, and show what changed.</li>
+      <li><b>10, synergy:</b> partnership framing, with a local converter <span class="ref">[33]</span> and shared reporting.</li></ul>
+      <p><b>"We will try"</b> often signals goodwill or a soft maybe, not a firm yes <span class="ref">[9][10]</span>. We treat it as an invitation to ask what would make the next step easy. <b>Flow chart (Tool 20a, second tab).</b> The course asks us to use the flow chart to prepare scenarios and responses, in the style of its "fixing a lamp" example: a start box, yes/no decision diamonds and green action boxes. Our chart walks through the five questions that block a pilot (priority, budget, technology, ownership, the brand). Each "no" leads to a prepared response; all "yes" answers lead to the small yes we came for: an agreed pilot line, brand and date.</p></aside>
+  </section>
+
+  <!-- 19 · part 2 item 8: duration to closing (Tools 20, 20a, 16) -->
+  <section class="slide dense" data-part="Part 2 · the meeting" aria-label="Slide 19: from meeting to closing">
+    <div class="kicker">From F2F meeting to closing <span class="tool">Tool 20 Gantt / PERT / CPM &middot; Tool 20a flow chart &middot; Tool 16</span></div>
+    <h2>About <span class="gold">six months</span> to a signed supply deal</h2>
+    <div class="est3">
+      <div class="e3 mn"><div class="v">3 mo</div><div class="l">Minimum: 13 weeks on the critical path</div></div>
+      <div class="e3 ml"><div class="v">6 mo</div><div class="l">Most probable: 26 weeks</div></div>
+      <div class="e3 mx3"><div class="v">12 mo</div><div class="l">Maximum: 52 weeks</div></div>
+      <div class="e3 pe"><div class="v">6.5 mo</div><div class="l">PERT: &Sigma;(a+4m+b)/6 = 28.2 wk, &sigma; &asymp; 3.3 wk</div></div>
+    </div>
+    <div class="tabs" data-tabs>
+      <button type="button" class="on" data-p="pt">PERT network (Tool 20)</button>
+      <button type="button" data-p="gt">Gantt</button>
+      <button type="button" data-p="fl">Flow chart (Tool 20a)</button>
+      <button type="button" data-p="t16">Closing tips (Tool 16)</button>
+    </div>
+    <div class="pane on" data-pane="pt">
+      <div class="mapwrap"><svg class="pert" viewBox="0 0 1000 318" role="img" aria-label="PERT network from the meeting to closing: ten activities with durations, dependencies and the critical path in red"><defs><marker id="pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e04545"/></marker><marker id="pn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f8fe8"/></marker></defs><g font-family="Segoe UI,system-ui,sans-serif" font-size="10.5" fill="#2a0915" text-anchor="middle"><path d="M118 153.0H125.5V153.0H130" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><path d="M243 153.0H250.5V49.0H255" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><path d="M243 153.0H250.5V153.0H255" fill="none" stroke="#6f8fe8" stroke-width="1.6" marker-end="url(#pn)"/><path d="M243 153.0H250.5V257.0H255" fill="none" stroke="#6f8fe8" stroke-width="1.6" marker-end="url(#pn)"/><path d="M368 49.0H375.5V49.0H380" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><path d="M368 153.0H375.5V49.0H380" fill="none" stroke="#6f8fe8" stroke-width="1.6" marker-end="url(#pn)"/><path d="M493 49.0H500.5V153.0H505" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><path d="M368 257.0H438.0V153.0H505" fill="none" stroke="#6f8fe8" stroke-width="1.6" marker-end="url(#pn)"/><path d="M618 153.0H625.5V153.0H630" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><path d="M743 153.0H750.5V153.0H755" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><path d="M868 153.0H875.5V153.0H880" fill="none" stroke="#e04545" stroke-width="2.4" marker-end="url(#pc)"/><g><rect x="8" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="63.0" y="124" font-weight="800">F2F meeting</text><text x="63.0" y="137" font-weight="800"></text><path d="M8 143H118M8 159H118M8 178H118M63.0 143V159M63.0 178V196" stroke="#e04545" stroke-width="1"/><text x="35.5" y="155">ID 1</text><text x="90.5" y="155">0</text><text x="63.0" y="172" font-size="9.5" fill="#5a2a3a">milestone</text><text x="35.5" y="191">wk 0</text><text x="90.5" y="191">wk 0</text></g><g><rect x="133" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="188.0" y="124" font-weight="800">Follow-up &</text><text x="188.0" y="137" font-weight="800">free roll sent</text><path d="M133 143H243M133 159H243M133 178H243M188.0 143V159M188.0 178V196" stroke="#e04545" stroke-width="1"/><text x="160.5" y="155">ID 2</text><text x="215.5" y="155">2 wk</text><text x="188.0" y="172" font-size="9.5" fill="#5a2a3a">1–2–4 → te 2.2</text><text x="160.5" y="191">wk 0</text><text x="215.5" y="191">wk 2</text></g><g><rect x="258" y="6" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="313.0" y="20" font-weight="800">Brand</text><text x="313.0" y="33" font-weight="800">alignment</text><path d="M258 39H368M258 55H368M258 74H368M313.0 39V55M313.0 74V92" stroke="#e04545" stroke-width="1"/><text x="285.5" y="51">ID 3</text><text x="340.5" y="51">6 wk</text><text x="313.0" y="68" font-size="9.5" fill="#5a2a3a">2–6–12 → te 6.3</text><text x="285.5" y="87">wk 2</text><text x="340.5" y="87">wk 8</text></g><g><rect x="258" y="214" width="110" height="86" rx="3" fill="#fff6e8" stroke="#5b7be0" stroke-width="1.8"/><text x="313.0" y="228" font-weight="800">Certification</text><text x="313.0" y="241" font-weight="800">&amp; terms (Legal)</text><path d="M258 247H368M258 263H368M258 282H368M313.0 247V263M313.0 282V300" stroke="#5b7be0" stroke-width="1"/><text x="285.5" y="259">ID 4</text><text x="340.5" y="259">4 wk</text><text x="313.0" y="276" font-size="9.5" fill="#5a2a3a">2–4–8 → te 4.3</text><text x="285.5" y="295">wk 2</text><text x="340.5" y="295">wk 6</text></g><g><rect x="258" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#5b7be0" stroke-width="1.8"/><text x="313.0" y="124" font-weight="800">Local converter</text><text x="313.0" y="137" font-weight="800">set-up</text><path d="M258 143H368M258 159H368M258 178H368M313.0 143V159M313.0 178V196" stroke="#5b7be0" stroke-width="1"/><text x="285.5" y="155">ID 5</text><text x="340.5" y="155">5 wk</text><text x="313.0" y="172" font-size="9.5" fill="#5a2a3a">3–5–10 → te 5.5</text><text x="285.5" y="191">wk 2</text><text x="340.5" y="191">wk 7</text></g><g><rect x="383" y="6" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="438.0" y="20" font-weight="800">Line trial</text><text x="438.0" y="33" font-weight="800">one plant</text><path d="M383 39H493M383 55H493M383 74H493M438.0 39V55M438.0 74V92" stroke="#e04545" stroke-width="1"/><text x="410.5" y="51">ID 6</text><text x="465.5" y="51">4 wk</text><text x="438.0" y="68" font-size="9.5" fill="#5a2a3a">2–4–6 → te 4.0</text><text x="410.5" y="87">wk 8</text><text x="465.5" y="87">wk 12</text></g><g><rect x="508" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="563.0" y="124" font-weight="800">Pilot season</text><text x="563.0" y="137" font-weight="800">one brand</text><path d="M508 143H618M508 159H618M508 178H618M563.0 143V159M563.0 178V196" stroke="#e04545" stroke-width="1"/><text x="535.5" y="155">ID 7</text><text x="590.5" y="155">10 wk</text><text x="563.0" y="172" font-size="9.5" fill="#5a2a3a">6–10–22 → te 11.3</text><text x="535.5" y="191">wk 12</text><text x="590.5" y="191">wk 22</text></g><g><rect x="633" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="688.0" y="124" font-weight="800">Results &amp;</text><text x="688.0" y="137" font-weight="800">ROI review</text><path d="M633 143H743M633 159H743M633 178H743M688.0 143V159M688.0 178V196" stroke="#e04545" stroke-width="1"/><text x="660.5" y="155">ID 8</text><text x="715.5" y="155">2 wk</text><text x="688.0" y="172" font-size="9.5" fill="#5a2a3a">1–2–4 → te 2.2</text><text x="660.5" y="191">wk 22</text><text x="715.5" y="191">wk 24</text></g><g><rect x="758" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="813.0" y="124" font-weight="800">Supply contract</text><text x="813.0" y="137" font-weight="800">signed</text><path d="M758 143H868M758 159H868M758 178H868M813.0 143V159M813.0 178V196" stroke="#e04545" stroke-width="1"/><text x="785.5" y="155">ID 9</text><text x="840.5" y="155">2 wk</text><text x="813.0" y="172" font-size="9.5" fill="#5a2a3a">1–2–4 → te 2.2</text><text x="785.5" y="191">wk 24</text><text x="840.5" y="191">wk 26</text></g><g><rect x="883" y="110" width="110" height="86" rx="3" fill="#fff6e8" stroke="#e04545" stroke-width="2.6"/><text x="938.0" y="124" font-weight="800">Closing</text><text x="938.0" y="137" font-weight="800">(milestone)</text><path d="M883 143H993M883 159H993M883 178H993M938.0 143V159M938.0 178V196" stroke="#e04545" stroke-width="1"/><text x="910.5" y="155">ID 10</text><text x="965.5" y="155">0</text><text x="938.0" y="172" font-size="9.5" fill="#5a2a3a">milestone</text><text x="910.5" y="191">wk 26</text><text x="965.5" y="191">wk 26</text></g></g></svg></div>
+      <p class="small" style="margin-top:.4vh">Each box: activity &middot; ID &middot; most-likely duration &middot; optimistic&ndash;likely&ndash;pessimistic weeks and PERT time &middot; start and finish week. <span style="color:#ff7b7b;font-weight:800">Red</span> = critical path.</p>
+    </div>
+    <div class="pane" data-pane="gt">
+      <div class="gantt" id="gantt"></div>
+      <p class="small" style="margin-top:.6vh"><span style="color:var(--orange);font-weight:800">Orange</span> = critical path &middot; <span style="color:var(--leaf);font-weight:800">&#9670;</span> = milestone &middot; dashed lines = min (3 mo), PERT (6.5 mo), max (12 mo)</p>
+    </div>
+    <div class="pane flow" data-pane="fl">
+      <svg viewBox="0 0 980 300" role="img" aria-label="Flow chart: the answer in the meeting leads to a trial, a joint call with the brand, or keeping the relationship warm">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0c7a4"/></marker></defs>
+        <g font-family="Segoe UI,system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="10" y="125" width="130" height="50" rx="12" fill="#f4c7cc" stroke="#8D153A"/><text x="75" y="155" fill="#2a0915">F2F meeting</text>
+          <path d="M240 95l80 55-80 55-80-55z" fill="#f4ee8a" stroke="#7a6a10"/><text x="240" y="146" fill="#2a0915">Their</text><text x="240" y="162" fill="#2a0915">answer?</text>
+          <rect x="420" y="20" width="170" height="50" rx="12" fill="#b8e6b0" stroke="#2f7a3a"/><text x="505" y="50" fill="#123d1a">Free roll &rarr; line trial</text>
+          <rect x="420" y="125" width="170" height="50" rx="12" fill="#b8e6b0" stroke="#2f7a3a"/><text x="505" y="147" fill="#123d1a">Ask: what makes</text><text x="505" y="163" fill="#123d1a">testing easier?</text>
+          <rect x="420" y="230" width="170" height="50" rx="12" fill="#b8e6b0" stroke="#2f7a3a"/><text x="505" y="252" fill="#123d1a">Joint call with</text><text x="505" y="268" fill="#123d1a">the brand</text>
+          <path d="M720 95l70 55-70 55-70-55z" fill="#f4ee8a" stroke="#7a6a10"/><text x="720" y="146" fill="#2a0915">Brand</text><text x="720" y="162" fill="#2a0915">signs off?</text>
+          <rect x="830" y="20" width="140" height="50" rx="12" fill="#b8e6b0" stroke="#2f7a3a"/><text x="900" y="42" fill="#123d1a">Pilot &rarr; supply</text><text x="900" y="58" fill="#123d1a">deal (closing)</text>
+          <rect x="830" y="230" width="140" height="50" rx="12" fill="#f4c7cc" stroke="#8D153A"/><text x="900" y="252" fill="#123d1a">Stay warm; retry</text><text x="900" y="268" fill="#123d1a">next season</text>
+        </g>
+        <g stroke="#e0c7a4" stroke-width="2" fill="none" marker-end="url(#ar)">
+          <path d="M140 150h18"/><path d="M285 120L420 45"/><path d="M320 150h98"/><path d="M285 180L420 255"/>
+          <path d="M590 45h40l40 80"/><path d="M590 150h58"/><path d="M590 255h40l40-80"/>
+          <path d="M770 120l60-75"/><path d="M770 180l60 75"/><path d="M505 125V72"/>
+        </g>
+        <g font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e0c7a4">
+          <text x="320" y="70">&ldquo;Yes, let&rsquo;s test&rdquo;</text><text x="330" y="142">&ldquo;We will try&rdquo;</text><text x="310" y="238">&ldquo;The brand decides&rdquo;</text>
+          <text x="790" y="78">yes</text><text x="790" y="228">not yet</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pane" data-pane="t16">
+      <div class="checks">
+        <div class="ck"><span><b>1 Coalition:</b> sustainability team + merchandiser + brand + converter.</span></div>
+        <div class="ck"><span><b>2 Success stories:</b> Fashion for Good pilot, Scotch &amp; Soda; Kornit for MAS.</span></div>
+        <div class="ck"><span><b>3 Advisors:</b> mentor, the Embassy, the Israel&ndash;Sri Lanka Chamber.</span></div>
+        <div class="ck"><span><b>4 Dynamic master plan:</b> this PERT, updated monthly.</span></div>
+        <div class="ck"><span><b>5 Middle-senior managers:</b> division and plant heads, not only the top.</span></div>
+        <div class="ck"><span><b>6 Leading subsidiary:</b> start in one division and one plant making EU/UK orders.</span></div>
+        <div class="ck"><span><b>7 Low-hanging fruit:</b> premium and &ldquo;sustainable&rdquo; lines first.</span></div>
+        <div class="ck"><span><b>8 Innovation workshop:</b> a packaging workshop with action items and owners.</span></div>
+        <div class="ck"><span><b>9 Creative funding:</b> free first roll; brand co-funding of the premium.</span></div>
+        <div class="ck"><span><b>10 Expectations:</b> agreed success criteria; monthly status note.</span></div>
+      </div>
+    </div>
+    <aside class="notes"><h5>Notes &middot; slide 19 (Part 2 item 8, Tools 20 &amp; 20a, plus Tool 16, 10%)</h5>
+      <p><b>"Closing"</b> means a signed seasonal supply agreement after a successful pilot. The course asks for a detailed Gantt from the F2F meeting to closing with milestones, network relations and durations (Tool 20: Gantt, PERT, CPM) <span class="ref">[1]</span>.</p>
+      <p><b>PERT network.</b> Ten activities, each with an optimistic (a), most likely (m) and pessimistic (b) duration in weeks. The critical path (CPM) is 1 → 2 → 3 → 6 → 7 → 8 → 9 → 10: meeting, follow-up and free roll, brand alignment, line trial, pilot season, results review, contract. Brand alignment is critical because packaging is customer-nominated <span class="ref">[21]</span>. Certification and terms review (Risk &amp; Legal, 4 weeks) and the local converter set-up (5 weeks) run in parallel, with 6 and 1 weeks of slack.</p>
+      <ul><li><b>Minimum (all optimistic):</b> 1 + 2 + 2 + 6 + 1 + 1 = 13 weeks ≈ 3 months. The brand already wants plastic-free polybags and the trial passes first time.</li>
+      <li><b>Most probable:</b> 2 + 6 + 4 + 10 + 2 + 2 = 26 weeks ≈ 6 months: one production season.</li>
+      <li><b>Maximum (all pessimistic):</b> 4 + 12 + 6 + 22 + 4 + 4 = 52 weeks ≈ 12 months: the brand waits for its next season, a re-trial is needed (as in the Fashion for Good pilot <span class="ref">[17]</span>), and holidays slow decisions (Sinhala and Tamil New Year in April, monthly Poya days <span class="ref">[31]</span>).</li>
+      <li><b>PERT expected time:</b> the sum of (a + 4m + b) ÷ 6 along the critical path = 2.2 + 6.3 + 4.0 + 11.3 + 2.2 + 2.2 = 28.2 weeks ≈ 6.5 months. The standard deviation is about 3.3 weeks, so about 7.3 months is a safe (≈84%) commitment.</li></ul>
+      <p><b>Flow chart (Tool 20a):</b> the three typical answers after the meeting ("yes, let's test", "we will try", "the brand decides") each lead to a concrete next step, and none ends the relationship. The course's colour logic is used: pink start, yellow decisions, green actions.</p>
+      <p><b>Tool 16, tips for closing a deal</b> <span class="ref">[2]</span>: all ten are mapped to MAS in the fourth tab. Two matter most: start with a leading subsidiary (one division and one plant) and pick low-hanging fruit (premium lines, where the price premium matters least <span class="ref">[18]</span>).</p></aside>
+  </section>
+
+  <!-- 20 · sources + AI -->
+  <section class="slide dense" data-part="Sources &amp; AI use" aria-label="Slide 20: sources and AI use">
+    <div class="kicker">Sources &amp; AI use</div>
+    <p class="thanks">Thank you<span class="dot2">&middot;</span>Stuthiyi<span class="dot2">&middot;</span>Toda</p>
+    <div class="ainote" role="note" aria-label="AI disclosure"><div class="ainote-h">AI disclosure</div><p>Research, drafting, the slide structure and this web deck were produced with AI tools (Claude by Anthropic; built with Claude Code). AI searched and summarized public sources, proposed the tool analyses and wrote first drafts of the notes. The team chose the client and checked every figure against the sources below. Positions on the culture scales and the timeline are the team&rsquo;s estimates. The meeting storyline is an illustrative scenario. Logged in <a href="https://github.com/IlanaGutman/gmba-sri-lanka/blob/main/AI-USE.md" style="color:#ffd88a">AI-USE.md</a>.</p></div>
+    <ol class="srclist">
+      <li class="srcgroup">Course tools and theory</li>
+      <li value="1">Bolless, Y. &amp; Dotan, D. (2025&ndash;26). <i>Toolbox for Business Culture Management; Selecting Your Israeli Company; Assignment 2 (Tools 6&ndash;20).</i> Reichman University, course materials.</li>
+      <li>Dotan, D. (2022&ndash;23). Tools 6, 13, 14, 15, 16: KPIs for engagement, golden rules, F2F tips, challenging responses, closing tips. Course materials.</li>
+      <li>Maurya, A. (2010). <i>Lean Canvas</i> (Tool 7). <a href="https://leanstack.com/lean-canvas" target="_blank" rel="noopener">leanstack.com</a>.</li>
+      <li>Kim, W. C. &amp; Mauborgne, R. (2005). <i>Blue Ocean Strategy.</i> Harvard Business School Press.</li>
+      <li>Christensen, C. (1997). <i>The Innovator&rsquo;s Dilemma.</i> Harvard Business School Press.</li>
+      <li>Meyer, E. (2014). <i>The Culture Map.</i> PublicAffairs (Tools 17, 17a p. 72, 17b p. 204).</li>
+      <li>Trompenaars, F. &amp; Hampden-Turner, C. (2020). <i>Riding the Waves of Culture</i>; <a href="https://www.thtconsulting.com/resources/culture-explore" target="_blank" rel="noopener">THT culture explorer</a> (Tool 18).</li>
+      <li>Bolless, J. &amp; Shlisel, M. (2004, 2015). Players Map (Tool 12); Culture Profile (Tool 19). Course materials.</li>
+      <li>Embassy of Sri Lanka in Israel, Deputy Chief of Mission (2026). <i>Doing Business in Sri Lanka.</i> Guest lecture.</li>
+      <li>Sharon, O. (2026). <a href="https://soundguyai.github.io/RuniLectures/sri-lanka/" target="_blank" rel="noopener">RuniLectures Sri Lanka briefing</a> (course kit).</li>
+      <li>Hashai, N. (2026). <i>Business and Culture: Theoretical Pillars.</i> Course lecture.</li>
+      <li class="srcgroup">TIPA</li>
+      <li value="12">TIPA: <a href="https://tipa-corp.com/llm-info/" target="_blank" rel="noopener">company information, certifications, markets</a>.</li>
+      <li>TIPA: <a href="https://tipa-corp.com/?p=3625" target="_blank" rel="noopener">compostable garment bags</a>.</li>
+      <li><a href="https://en.globes.co.il/en/article-1001397011" target="_blank" rel="noopener">Globes: TIPA has raised $130m</a>; <a href="https://www.calcalistech.com/ctech/articles/0,7340,L-3926236,00.html" target="_blank" rel="noopener">CTech: $70m round</a>.</li>
+      <li><a href="https://www.packaging-gateway.com/news/tipa-acquires-bio4pack/" target="_blank" rel="noopener">Packaging Gateway: Bio4Pack (2023)</a>; <a href="https://www.packagingeurope.com/tipa-advances-european-growth-with-sealpap-acquisition/" target="_blank" rel="noopener">Packaging Europe: SEALPAP (2025)</a>.</li>
+      <li><a href="https://www.packagingstrategies.com/articles/103256-scotch-and-soda-partners-with-tipa-to-integrates-compostable-packaging-in-supply-chain" target="_blank" rel="noopener">Packaging Strategies: Scotch &amp; Soda</a>; <a href="https://www.packaging-gateway.com/news/tipa-apiece-apart" target="_blank" rel="noopener">Packaging Gateway: Apiece Apart</a>.</li>
+      <li><a href="https://www.fashionforgood.com/case-study/home-compostable-polybag-project/" target="_blank" rel="noopener">Fashion for Good: Home-Compostable Polybag Project</a>.</li>
+      <li><a href="https://www.foodmanufacture.co.uk/Article/2016/09/09/Food-industry-compostable-films-are-still-way-off-mainstream-prices" target="_blank" rel="noopener">Food Manufacture (2016): compostable film pricing</a>.</li>
+      <li><a href="https://www.plasticstoday.com/packaging/tipa-gives-compostable-packaging-a-boost-in-the-us" target="_blank" rel="noopener">PlasticsToday: TIPA film runs on standard machinery</a>.</li>
+      <li class="srcgroup">MAS Holdings</li>
+      <li value="20"><a href="https://masholdings.com/impact_report/2024/year_in_review/message_from_our_group_ceo.html" target="_blank" rel="noopener">MAS Impact Report 2024: the MAS story and workforce</a>.</li>
+      <li><a href="https://masholdings.com/impact_report/2024/disclosure_of_management_of_material_topics_dmmt/our_approach_to_products_changed_for_good.html" target="_blank" rel="noopener">MAS Impact Report 2024: products changed for good (packaging criteria, sourcing, 14 countries)</a>.</li>
+      <li><a href="https://bizenglish.adaderana.lk/mas-holdings-launches-plan-for-change-2030-accelerating-progress-towards-a-more-sustainable-apparel-industry" target="_blank" rel="noopener">Ada Derana Biz: MAS launches Plan for Change 2030</a>.</li>
+      <li><a href="https://www.ft.lk/sustainability__environment/MAS-furthers-sustainability-journey-commits-to-net-zero-emissions-by-2048/10519-781349" target="_blank" rel="noopener">Daily FT: MAS commits to net zero by 2048</a>.</li>
+      <li><a href="https://ir.kornit.com/news-releases/news-release-details/kornit-digital-and-mas-acme-usa-sign-strategic-partnership" target="_blank" rel="noopener">Kornit Digital: partnership with MAS ACME USA (2025)</a>; <a href="https://fashionunited.com/news/business/new-collaboration-established-to-modernise-american-fashion-industry/2025052266187" target="_blank" rel="noopener">FashionUnited: MAS clients</a>.</li>
+      <li class="srcgroup">Market, packaging and regulation</li>
+      <li value="25"><a href="https://www.dailymirror.lk/business-news/Apparel-exports-top-US-5bn-in-2025/273-331450" target="_blank" rel="noopener">Daily Mirror: apparel exports top US$5bn in 2025</a>.</li>
+      <li><a href="https://www.ft.lk/front-page/Apparel-exports-up-5-42-in-first-11-months-despite-slight-dip-in-November/44-786264" target="_blank" rel="noopener">Daily FT: apparel exports by market</a>.</li>
+      <li><a href="https://bizenglish.adaderana.lk/sri-lankas-apparel-industry-redefines-sustainability-from-climate-action-to-community-impact" target="_blank" rel="noopener">Ada Derana Biz: Sri Lanka&rsquo;s apparel industry and sustainability</a>.</li>
+      <li><a href="https://dl.lib.uom.lk/handle/123/23975" target="_blank" rel="noopener">University of Moratuwa: plastics in Sri Lankan garment factories</a>.</li>
+      <li><a href="https://environment.ec.europa.eu/topics/waste-and-recycling/packaging-waste_en" target="_blank" rel="noopener">European Commission: PPWR</a>; <a href="https://www.foodnavigator.com/Article/2026/08/12/ppwr-timeline/" target="_blank" rel="noopener">FoodNavigator: PPWR timeline</a>.</li>
+      <li><a href="https://www.eco-business.com/news/sri-lanka-moves-to-curb-plastic-waste-with-bottle-ban-and-bag-fees/" target="_blank" rel="noopener">Eco-Business: Sri Lanka plastic policy</a>.</li>
+      <li><a href="https://www.trade.gov/country-commercial-guides/sri-lanka-distribution-and-sales-channels" target="_blank" rel="noopener">trade.gov: Sri Lanka distribution &amp; sales channels</a>; <a href="https://www.trade.gov/country-commercial-guides/sri-lanka-business-travel" target="_blank" rel="noopener">business travel (holidays, Poya)</a>; <a href="https://commisceo-global.com/country-guides/sri-lanka-guide/" target="_blank" rel="noopener">Commisceo Global: Sri Lanka guide</a>.</li>
+      <li><a href="https://www.ft.lk/Sri-Lanka-Packaging-Awards-2024/49-Years-Service-for-Excellence-in-Packaging-Sri-Lanka-Institute-of-Packaging/10593-770376" target="_blank" rel="noopener">Daily FT: Sri Lanka Institute of Packaging</a>.</li>
+      <li><a href="https://www.labelsandlabeling.com/features/sri-lankan-converter-strategizes-growth" target="_blank" rel="noopener">Labels &amp; Labeling: Printcare</a>; <a href="https://www.srilankabusiness.com/exporters-directory/company-profiles/packages-lanka-pvt-ltd/" target="_blank" rel="noopener">EDB: Packages Lanka</a>.</li>
+      <li><a href="https://www.foodnavigator.com/Article/2014/12/05/NatureWorks-and-Natur-Tec-begin-sales-of-Ingeo-in-India/" target="_blank" rel="noopener">FoodNavigator (2014): NatureWorks and Natur-Tec in the region</a>.</li>
+      <li><a href="https://www.futamuragroup.com/?p=443" target="_blank" rel="noopener">Futamura: NatureFlex films</a>.</li>
+      <li><a href="https://development.asia/insight/sri-lankas-struggle-single-use-plastics-why-bans-alone-are-not-enough" target="_blank" rel="noopener">Asian Development Bank: Sri Lanka and single-use plastics</a>.</li>
+    <li class="srcgroup">MAS targets, brands, gate openers and rules</li>
+      <li value="37"><a href="https://masholdings.com/impact_report/2024/impact_review/products_changed_for_good.html" target="_blank" rel="noopener">MAS Impact Report 2024: 40% of revenue from sustainable products (target 50% for 2025)</a>.</li>
+      <li><a href="https://corporate.marksandspencer.com/media/press-releases/ms-removes-over-5-million-units-plastic-its-mens-essentials-range" target="_blank" rel="noopener">M&amp;S: men&rsquo;s essentials moved to paper packaging</a>.</li>
+      <li><a href="https://www.mfa.gov.lk/index.php/en/news/ambassador-state-israel-presents-credentials-sri-lanka" target="_blank" rel="noopener">Sri Lanka MFA: Israel&rsquo;s ambassador to Sri Lanka, based in New Delhi (2025)</a>.</li>
+      <li><a href="https://www.ft.lk/business/Strengthening-economic-bonds-Israel-Asia-Chamber-of-Commerce-explores-trade-expansion-with-Sri-Lanka/34-753498" target="_blank" rel="noopener">Daily FT (2023): Israel&ndash;Sri Lanka Chamber of Commerce meets EDB</a>.</li>
+      <li><a href="https://leap.unep.org/en/countries/lk/national-legislation/prohibition-polythene-or-any-polythene-product-20-micron-or-below" target="_blank" rel="noopener">UNEP LEAP: Sri Lanka&rsquo;s polythene regulations (CEA)</a>.</li>
+      <li><a href="https://cb4soilreha.iwmi.org/wp-content/uploads/sites/37/2020/01/16.-Factors-Affecting-Sustainability-of-Municipal-Solid-Waste-Composting-Projects-in-Sri-Lanka.pdf" target="_blank" rel="noopener">IWMI: municipal composting in Sri Lanka (Pilisaru)</a>.</li>
+      <li><a href="https://www.lw.com/en/insights/european-packaging-and-packaging-waste-regulation-summary-of-provisions-and-new-guidance" target="_blank" rel="noopener">Latham &amp; Watkins: PPWR provisions summary</a>.</li>
+    </ol>
+    <aside class="notes"><h5>Notes &middot; slide 20</h5><p>All sources referenced in the notes as [n]. Course materials first, then TIPA, MAS and the market. The AI disclosure is required by the syllabus and the assignment.</p></aside>
+  </section>
+
+</div>
+
+<div id="notesPanel" role="region" aria-label="Speaker notes" aria-live="polite"></div>
+<div class="nav"><button type="button" id="prev" aria-label="Previous slide">&larr;</button><button type="button" id="notesBtn" aria-pressed="false">NOTES</button><button type="button" id="next" aria-label="Next slide">&rarr;</button></div>
+
+<script>
+(function(){
+  /* ---------- data-driven visuals ---------- */
+  function pct(v,min,max){return ((v-min)/(max-min)*100).toFixed(1)+'%';}
+  function scales(id,rows,min,max){
+    var el=document.getElementById(id); if(!el)return;
+    el.innerHTML=rows.map(function(r){
+      return '<div class="sc"><span class="l"><b>'+r[0]+'</b><br>'+r[1]+'</span><span class="track">'+
+        '<i class="dot il" style="left:'+pct(r[3],min,max)+'" title="Israel"></i>'+
+        '<i class="dot lk" style="left:'+pct(r[4],min,max)+'" title="Sri Lanka"></i></span><span class="r">'+r[2]+'</span></div>';
+    }).join('');
+  }
+  /* Tool 17 (Meyer), 1 = extreme A, 7 = extreme B. Israel from Meyer (2014); Sri Lanka = team placement (India proxy + Embassy lecture). */
+  scales('meyer',[
+    ['Communicating','Low-context','High-context',2.6,6.3],
+    ['Evaluating','Direct','Indirect',1.2,5.6],
+    ['Persuading','Principles-first','Application-first',4.2,4.8],
+    ['Leading','Egalitarian','Hierarchical',1.3,6.4],
+    ['Deciding','Consensual','Top-down',4.2,6.2],
+    ['Trusting','Task-based','Relationship-based',4.4,6.4],
+    ['Disagreeing','Confrontational','Avoids confrontation',1.3,5.9],
+    ['Scheduling','Linear time','Flexible time',4.8,6.3]
+  ],1,7);
+  /* Tool 18 (Trompenaars), 0-100. Israel from the course chart; Sri Lanka = team estimate. */
+  scales('tromp',[
+    ['Relationships','Particularism','Universalism',95,35],
+    ['Group','Communitarianism','Individualism',85,35],
+    ['Involvement','Diffuse','Specific',85,25],
+    ['Emotions','Affective','Neutral',25,60],
+    ['Status','Ascription','Achievement',75,35],
+    ['Time focus','Future','Past',55,70],
+    ['Time use','Synchronic','Sequential',75,35],
+    ['Control','External','Internal',95,35]
+  ],0,100);
+
+  /* Tool 19 culture profile: [dimension, left pole, right pole, TIPA, MAS, "so we..."] */
+  var cp=document.getElementById('cp');
+  if(cp){
+    var rows=[
+      ['Decision-making','Consensus','Hierarchical',4,8,'Meet the top with our CEO; let them bring the team in.'],
+      ['Communication','Indirect','Direct',8,3,'Ask softly; read &ldquo;we will try&rdquo; as maybe.'],
+      ['Work nucleus','Group','Individual',6,3,'Speak as &ldquo;we&rdquo;; credit their team.'],
+      ['Work currency','Relationship','Task',7,3,'Tea, history and dinner before terms.'],
+      ['Risk mentality','Avoiding','Seeking',8,5,'A small, reversible pilot; free first roll.']
+    ];
+    var h='<span></span><span></span>';
+    for(var k=1;k<=10;k++)h+='<span class="h">'+k+'</span>';
+    h+='<span></span><span class="h" style="text-align:left;padding-left:.6em;color:var(--leaf)">So we&hellip;</span>';
+    rows.forEach(function(r){
+      h+='<span class="dim">'+r[0]+'</span><span class="pole">'+r[1]+'</span>';
+      for(var k=1;k<=10;k++){var c='c';if(k===r[3]&&k===r[4])c+=' tm';else if(k===r[3])c+=' t';else if(k===r[4])c+=' m';h+='<span class="'+c+'"></span>';}
+      h+='<span class="pole r">'+r[2]+'</span><span class="so"><span><b>&rarr;</b>'+r[5]+'</span></span>';
+    });
+    cp.innerHTML=h;
+  }
+
+  /* Tool 20 Gantt, weeks 0-52 (most likely): [label, owner, start, end, type] type: crit | norm | ms */
+  var g=document.getElementById('gantt');
+  if(g){
+    var T=52, tasks=[
+      ['1 F2F meeting','week 0',0,0,'ms'],
+      ['2 Follow-up, free roll','Goldie, Mika',0,2,'crit'],
+      ['3 Brand alignment','David B, TIPA Europe',2,8,'crit'],
+      ['4 Certification &amp; terms','Ilana',2,6,'norm'],
+      ['5 Local converter set-up','Mika, David A',2,7,'norm'],
+      ['6 Line trial, one plant','Mika',8,12,'crit'],
+      ['7 Pilot season, one brand','MAS + TIPA',12,22,'crit'],
+      ['8 Results &amp; ROI review','Dani',22,24,'crit'],
+      ['9 Supply contract','Goldie, Ilana',24,26,'crit'],
+      ['10 Closing','week 26 &asymp; 6 months',26,26,'ms']
+    ];
+    var marks='<i class="mk" style="left:'+(13/T*100)+'%"></i><i class="mk pe" style="left:'+(28.2/T*100)+'%"></i><i class="mk" style="left:99.6%"></i>';
+    var out='';
+    tasks.forEach(function(t){
+      var l=(t[2]/T*100), w=Math.max((t[3]-t[2])/T*100,0.8);
+      var bar=t[4]==='ms'?'<i class="bar ms" style="left:calc('+l+'% - 6px)"></i>':'<i class="bar'+(t[4]==='crit'?' crit':'')+'" style="left:'+l+'%;width:'+w+'%"></i>';
+      out+='<span class="lab">'+t[0]+'<small>'+t[1]+'</small></span><span class="gtrack">'+marks+bar+'</span>';
+    });
+    out+='<span></span><span class="gaxis">';
+    for(var m=0;m<=12;m+=2)out+='<span style="left:'+(m*52/12/T*100)+'%">'+m+' mo</span>';
+    out+='</span>';
+    g.innerHTML=out;
+  }
+
+  /* Tool 12 players map: [label, sub, shape, size, stand, x, y]
+     shape: star (client) | tri (business) | circ (NGO) | rect (public org)
+     size: 1 little, 2 mild, 3 significant · stand: f favour, o oppose, a abstain, u unknown (course colours) */
+  var pm=document.getElementById('pmap');
+  if(pm){
+    var C={f:'#b5cf86',o:'#e0a0a0',a:'#f4ee8a',u:'#8fb1d9'};
+    var P=[
+      ['MAS Holdings','the customer','star',3,'f',740,285],
+      ['EU/UK brands (e.g. M&amp;S)','nominate packaging','star',3,'a',900,110],
+      ['The shopper','end user','star',1,'u',915,420],
+      ['Current polybag suppliers','','tri',2,'o',120,80],
+      ['Competing films','recycled, PLA, paper','tri',2,'o',300,430],
+      ['Local converter','complementary supplier','tri',2,'f',110,410],
+      ['Kornit Digital','MAS&rsquo;s Israeli partner','tri',1,'f',790,430],
+      ['JAAF','apparel exporters','circ',2,'f',300,60],
+      ['SL Inst. of Packaging','','circ',1,'u',450,50],
+      ['Fashion for Good','compostable pilot','circ',1,'f',590,50],
+      ['Israel&ndash;SL Chamber','bi-national','circ',1,'f',95,255],
+      ['EU (PPWR)','recyclability first','rect',3,'a',740,62],
+      ['SL Embassy in Israel','+ EDB, BOI','rect',2,'f',250,190],
+      ['Israel Embassy (Delhi)','+ Ministry of Economy','rect',1,'f',245,322],
+      ['CEA + SLSI','polythene rules, standards','rect',2,'f',470,455],
+      ['Councils&rsquo; compost plants','Pilisaru','rect',2,'u',640,455],
+      ['ADB','plastic policy','rect',1,'f',918,262]
+    ];
+    var cx=500,cy=255,h='';
+    P.forEach(function(p){h+='<path d="M'+cx+' '+cy+'L'+p[5]+' '+p[6]+'" stroke="#e0c7a4" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="5 5"/>';});
+    h+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="112" ry="54" fill="#fff6e8" stroke="#1c0510" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy-4)+'" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#2a0915">The Solution</text><text x="'+cx+'" y="'+(cy+17)+'" font-size="12" fill="#5a2a3a">TIPA polybag pilot</text>';
+    P.forEach(function(p){
+      var x=p[5],y=p[6],s=p[3],col=C[p[4]],sh='',ty;
+      if(p[2]==='star'){var R=[0,30,40,58][s],r=R*.45,pts=[];for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,q=k%2?r:R;pts.push((x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1));}sh='<polygon points="'+pts.join(' ')+'" fill="'+col+'" stroke="#1c0510"/>';ty=y+R*.85+14;}
+      else if(p[2]==='tri'){var t=[0,26,36,48][s];sh='<polygon points="'+x+','+(y-t)+' '+(x-t*1.15)+','+(y+t*.75)+' '+(x+t*1.15)+','+(y+t*.75)+'" fill="'+col+'" stroke="#1c0510"/>';ty=y+t*.75+15;}
+      else if(p[2]==='circ'){var c=[0,18,26,34][s];sh='<circle cx="'+x+'" cy="'+y+'" r="'+c+'" fill="'+col+'" stroke="#1c0510"/>';ty=y+c+15;}
+      else {var w=[0,150,168,180][s],hh=[0,34,40,46][s];sh='<rect x="'+(x-w/2)+'" y="'+(y-hh/2)+'" width="'+w+'" height="'+hh+'" fill="'+col+'" stroke="#1c0510"/>';
+        h+=sh+'<text x="'+x+'" y="'+(y+(p[1]?-2:4))+'" font-size="11.5" font-weight="800" fill="#1c0510">'+p[0]+'</text>'+(p[1]?'<text x="'+x+'" y="'+(y+12)+'" font-size="10" fill="#1c0510">'+p[1]+'</text>':'');return;}
+      h+=sh+'<text x="'+x+'" y="'+ty+'" font-size="11.5" font-weight="800" fill="#fff6e8">'+p[0]+'</text>'+(p[1]?'<text x="'+x+'" y="'+(ty+13)+'" font-size="10" fill="#e0c7a4">'+p[1]+'</text>':'');
+    });
+    pm.innerHTML='<g font-family="Segoe UI,system-ui,sans-serif" text-anchor="middle">'+h+'</g>';
+  }
+
+  /* ---------- deck engine (same as pitch/index.html) ---------- */
+  var fams={rcard:[0.08,0.05]};
+  Object.keys(fams).forEach(function(cls){
+    var groups=new Map();
+    [].slice.call(document.querySelectorAll('.'+cls)).forEach(function(el){var p=el.parentNode;if(!groups.has(p))groups.set(p,[]);groups.get(p).push(el);});
+    groups.forEach(function(els){els.forEach(function(el,k){el.style.transitionDelay=(fams[cls][0]+k*fams[cls][1]).toFixed(2)+'s';});});
+  });
+
+  var slides=[].slice.call(document.querySelectorAll('.slide')), i=0;
+  var counter=document.getElementById('counter'), prog=document.getElementById('prog'), part=document.getElementById('part');
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var panel=document.getElementById('notesPanel'), nb=document.getElementById('notesBtn'), notesOn=false;
+
+  function fillNotes(){ var n=slides[i].querySelector('.notes'); panel.innerHTML=n?n.innerHTML:''; panel.scrollTop=0; }
+  function setNotes(on){ notesOn=on; panel.classList.toggle('on',on); nb.classList.toggle('on',on); nb.setAttribute('aria-pressed',on); if(on)fillNotes(); }
+  nb.onclick=function(){setNotes(!notesOn)};
+
+  function show(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    if(n===i&&slides[i].classList.contains('active')){update();return;}
+    slides[i].classList.remove('active');
+    slides[i].classList.toggle('exit-left',n>i);
+    i=n;
+    slides[i].classList.remove('exit-left');
+    slides[i].classList.add('active');
+    slides[i].scrollTop=0;
+    update();
+  }
+  function update(){
+    counter.textContent=(i+1)+' / '+slides.length;
+    prog.style.width=(i/(slides.length-1)*100)+'%';
+    prev.disabled=i===0; next.disabled=i===slides.length-1;
+    part.innerHTML=slides[i].getAttribute('data-part')||'';
+    if(notesOn)fillNotes();
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  next.onclick=function(){show(i+1)};
+  prev.onclick=function(){show(i-1)};
+
+  document.querySelectorAll('.rcard').forEach(function(c){ c.addEventListener('click',function(){ c.classList.toggle('open'); }); });
+
+  /* tabs */
+  document.querySelectorAll('[data-tabs]').forEach(function(t){
+    var root=t.parentNode, btns=[].slice.call(t.querySelectorAll('button'));
+    btns.forEach(function(b){ b.onclick=function(){
+      btns.forEach(function(x){x.classList.toggle('on',x===b)});
+      root.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-pane')===b.dataset.p)});
+    };});
+  });
+
+  document.querySelectorAll('.avatar img').forEach(function(im){ if(im.complete){ if(im.naturalWidth>0)im.classList.add('ok'); else im.remove(); } });
+
+  document.addEventListener('keydown',function(e){
+    var t=e.target&&e.target.tagName;
+    if((t==='BUTTON')&&(e.key===' '||e.key==='Enter'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1)}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+    if(e.key==='n'||e.key==='N')setNotes(!notesOn);
+    if(e.key==='Escape'&&notesOn)setNotes(false);
+  });
+
+  var x0=null,y0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    if(e.target.closest&&(e.target.closest('.mapwrap')||e.target.closest('.cpwrap')||e.target.closest('#notesPanel'))){x0=null;return;}
+    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    show(dx<0?i+1:i-1);
+  },{passive:true});
+
+  /* #5 or ?to=5 opens slide 5; ?qa=reveal opens every card; ?notes=1 opens the notes */
+  var qa=new URLSearchParams(location.search);
+  var start=parseInt(qa.get('to')||location.hash.slice(1),10);
+  update();
+  if(start>1)show(start-1);
+  if(qa.get('qa')==='reveal')document.querySelectorAll('.rcard').forEach(function(c){c.classList.add('open')});
+  if(qa.get('notes')==='1')setNotes(true);
+})();
+</script>
+</body>
+</html>
