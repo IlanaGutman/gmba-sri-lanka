@@ -27,7 +27,8 @@ Twenty slides in the same format and colours as the pitch, in the order of the a
 - **Notes:** every slide has detailed notes with source numbers [n]. Press **N** or the **Notes** button to show them. `assignment2/?notes=1#5` opens slide 5 with notes.
 - **PDF for submission:** print the page (Cmd+P, A4 landscape, background graphics on). Each slide prints on its own page, with its notes under it and all tap cards and tabs open.
 - **Team estimates:** the Sri Lanka positions on the culture scales, the Tool 19 scores, the players' stands and the timeline are the team's estimates. The meeting storyline is an illustrative scenario. Each one is labelled on its slide.
-- **Data:** the culture scales, the Tool 19 profile and the Gantt are drawn from small arrays at the bottom of `assignment2/index.html` (`scales('meyer', …)`, `rows`, `tasks`). Change a number there to move a dot or a bar.
+- **Data:** the culture scales, the Tool 19 profile, the Gantt and the Players Map are drawn from small arrays at the bottom of `assignment2/index.html` (`scales('meyer', …)`, `rows`, `tasks`, `P`). Change a number there to move a dot, a bar or a player.
+- **Course formats:** each tool is drawn the way the course slides show it: Lean Canvas in "product terms" (with the High-Level Concept box), the Agenda Matrix with its 9a zoom curve, the Players Map in the course's shapes and colours with a Tool 12a tab, a PERT network with a red critical path (Tool 20), and yes/no flow charts in the style of the "fixing a lamp" example (Tool 20a). Tool 16 closing tips are on slide 19.
 
 ## The pitch
 
