@@ -10,7 +10,7 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 > https://ilanagutman.github.io/gmba-sri-lanka/assignment2/
 >
 > ### 📑 [The research behind the deck, slide by slide](https://github.com/IlanaGutman/gmba-sri-lanka/blob/main/assignment2/RESEARCH.md)
-> What every figure in the deck is based on (source and status: checked, dated or team estimate), how we made the judgement calls (client choice, culture positions, map stands, PERT timeline), the course tool used on each slide, open items, and all 43 sources. File: `assignment2/RESEARCH.md`.
+> What every figure in the deck is based on (source and status: checked, dated or team estimate), how we made the judgement calls (client choice, culture positions, map stands, PERT timeline), the course tool used on each slide, open items, and who we sell to (MAS Sri Lanka factories, with the brand on board), all 47 sources. File: `assignment2/RESEARCH.md`.
 >
 > ✏️ **Editable working copy (Claude doc):** https://claude.ai/artifact/VH3FKBCdzHvkJxLvMPDWN2 — the team edits and comments here; agreed changes are then copied into `RESEARCH.md` and the deck. Opens only for people it is shared with.
 
