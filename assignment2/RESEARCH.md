@@ -18,6 +18,23 @@ Our research answers one question: can TIPA, an Israeli compostable-packaging co
 
 **AI use.** Claude (through Claude Code) searched public sources, drafted the tool analyses and notes, and built the web deck. The team chose the client, checks the figures and owns the estimates. Every AI use is logged in [AI-USE.md](../AI-USE.md).
 
+## Who we sell to: the factory, with the brand on board
+
+We pitch to MAS's factories in Sri Lanka, and we win over the brand they make for at the same time. Both are needed: the factory runs the line and counts the bag towards its target, but the brand picks the packaging. MAS says so itself: "customer-nomination is the primary driver" behind packaging choices [21].
+
+| | The factory (MAS Sri Lanka) | The brand (e.g. M&S, Nike, Patagonia) |
+| --- | --- | --- |
+| Role in the deal | Buyer and user: runs the pilot line | Co-decider: nominates the packaging |
+| Why they say yes | A compostable garment polybag is one of MAS's own sustainable-product criteria; MAS is at 40% against a 50% target [21, 37] | Less plastic in its own supply chain; TIPA already works with fashion brands [45, 46] |
+| Who reaches them | Gate openers in Sri Lanka: mentor, Embassy, Israel–Sri Lanka Chamber [40] | TIPA's Europe team, in parallel |
+| Where it shows in the deck | Slides 3, 4, 5, 13 | Slides 4, 5, 10, 13, 19 (brand approval is on the critical path) |
+
+**Scope.** MAS works in 14 countries, with factories in ten [21]. We pitch only its factories in Sri Lanka, MAS's home base. TIPA covers polybags and mailers [13, 47], not boxes, hangtags or garment labels; its labels are produce stickers.
+
+**MAS's brand partners.** MAS names Nike, PVH, lululemon, Victoria's Secret, Calvin Klein, Gap, Patagonia and Marks & Spencer [44]. This list is for the whole group. Which brands each Sri Lankan factory serves is not public, so the deck says "e.g." and the pilot brand is chosen with MAS.
+
+**Two corrections to our earlier wording.** MAS lists compostable polybags as a *criterion* for a sustainable product, not as a separate goal; the goal is 50% sustainable revenue by 2025 [21, 37]. And TIPA does make labels, but only stickers for fruit and vegetables, so the scope line says "garment labels".
+
 ## Where the deck's figures come from
 
 Every number on the slides is listed below, with what it rests on and how firm it is. **Checked** means we opened the source page and found the figure there. **Dated** means it comes from an older source and should be refreshed if possible. **Team estimate** means it is our own judgement, built from the method in the next section.
@@ -292,3 +309,10 @@ The critical path is F2F → follow-up → brand alignment → line trial → pi
 41. [UNEP LEAP: Sri Lanka polythene regulation](https://leap.unep.org/en/countries/lk/national-legislation/prohibition-polythene-or-any-polythene-product-20-micron-or-below)
 42. [IWMI: municipal composting in Sri Lanka](https://cb4soilreha.iwmi.org/wp-content/uploads/sites/37/2020/01/16.-Factors-Affecting-Sustainability-of-Municipal-Solid-Waste-Composting-Projects-in-Sri-Lanka.pdf)
 43. [Latham & Watkins: PPWR summary](https://www.lw.com/en/insights/european-packaging-and-packaging-waste-regulation-summary-of-provisions-and-new-guidance)
+
+**Added for the factory-and-brand framing**
+
+44. [MAS Impact Report 2023: the MAS story (brand partners; factories in ten countries)](https://masholdings.com/impact_report/2023/introduction/the_mas_story.html)
+45. [TIPA: Stella McCartney success story](https://tipa-corp.com/success-stories/stella-mccartney/)
+46. [TIPA: Gabriela Hearst success story](https://tipa-corp.com/success-stories/gabriela-hearst/)
+47. [TIPA: compostable mailer](https://tipa-corp.com/?p=44741)
