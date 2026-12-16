@@ -9,6 +9,8 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 >
 > https://ilanagutman.github.io/gmba-sri-lanka/assignment2/
 >
+> 📥 **PowerPoint version (for the lecturer):** [TIPA-MAS-Assignment2-Team-Sri-Lanka.pptx](https://github.com/IlanaGutman/gmba-sri-lanka/raw/main/assignment2/TIPA-MAS-Assignment2-Team-Sri-Lanka.pptx): the 18 slides as they look on the site, speaker notes on every slide, and the sources on two extra slides with clickable links.
+>
 > ### 📑 [The research behind the deck, slide by slide](https://github.com/IlanaGutman/gmba-sri-lanka/blob/main/assignment2/RESEARCH.md)
 > What every figure in the deck is based on (source and status: checked, dated or team estimate), how we made the judgement calls (client choice, culture positions, map stands, PERT timeline), the course tool used on each slide, open items, and who we sell to (MAS Sri Lanka factories, with the brand on board), all 47 sources. File: `assignment2/RESEARCH.md`.
 >
@@ -21,6 +23,7 @@ Our team site for the course. We take one Israeli company into the Sri Lankan ma
 | Team home | `index.html` | - |
 | The pitch: TIPA × Sri Lanka | `pitch/index.html` | Assignment 1, Part 2: mentor pitch, Fri 4 Dec 2026, 08:30 |
 | Assignment 2 deck: TIPA × MAS Holdings | `assignment2/index.html` | Assignment 2 (40%): due Tue 15 Dec 2026, 23:30 |
+| Assignment 2 deck as PowerPoint | `assignment2/TIPA-MAS-Assignment2-Team-Sri-Lanka.pptx` | 18 slide images with speaker notes, plus 2 slides of clickable sources |
 | Assignment 2 research, slide by slide | `assignment2/RESEARCH.md` | Where each figure comes from, the judgement calls, tools per slide, sources |
 | The company | `company/index.html` | Assignment 1 (30%) |
 | The culture | `culture/index.html` | Assignment 1 (30%) |
